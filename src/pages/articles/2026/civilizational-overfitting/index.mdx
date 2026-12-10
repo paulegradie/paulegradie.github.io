@@ -1,0 +1,369 @@
+import { ArticleLayout } from '@/components/ArticleLayout'
+import { getArticlesProps } from '@/lib/getArticlesProps'
+import { Callout, KeyPoint } from '@/components/blog/Callout'
+
+export const getStaticProps = async () => await getArticlesProps()
+
+export const meta = {
+  author: 'Paul Gradie',
+  date: '2026-12-10',
+  title: 'Civilizational Overfitting: Are We Measuring Intelligence or the Resolution of the Mirror?',
+  description:
+    'What if frontier models are becoming extraordinarily good at reproducing the intellectual behavior of humanity, and we are uniquely ill-equipped to distinguish that from open-ended intelligence?',
+  tightSectionSpacing: true,
+}
+
+export default (props) => <ArticleLayout meta={meta} {...props} />
+
+### What if the reason we cannot see the limits of artificial intelligence is that those limits look exactly like us?
+
+I have become increasingly suspicious of what we are actually measuring when we evaluate frontier AI models.
+
+Take a model like Claude Opus 4.8. The breadth of knowledge is extraordinary. It can move between software architecture, molecular biology, theoretical physics, philosophy, and mathematics in a single conversation. It can recognize what I am trying to say, formulate an argument better than I did, and return something that feels remarkably like another person thinking with me.
+
+But I wonder whether some of that impression is a consequence of something much less exotic.
+
+What if we have built enormous models that are extraordinarily good at fitting the recorded intellectual behavior of humanity? What if their apparent humanness is not evidence that they have escaped the limitations of the training distribution, but evidence of how completely they have learned it?
+
+The really uncomfortable part of this idea is that we are drawn from the very distribution these models are learning.
+
+How would we recognize a machine's intellectual limitations if those limitations were our own?
+
+I want to explore this as a hypothesis, not as a claim to know what is happening inside a proprietary model. I am not arguing that frontier models are merely lookup tables, or that their capabilities are illusory. I am arguing that there may be an important difference between navigating the intellectual space of humanity and independently expanding it.
+
+I will call that problem **civilizational overfitting**.
+
+## 1. Is this actually overfitting?
+
+In conventional machine learning, overfitting describes a model learning features of its training data that do not generalize to unseen observations. We normally look for it by measuring performance on held-out data.
+
+But what happens when your training corpus encompasses a substantial proportion of humanity's recorded intellectual output?
+
+You are learning from scientific literature, mathematics, philosophy, software engineering, political arguments, fiction, hypothetical scenarios, emotional responses, interpersonal relationships, and examples of reasoning, problem-solving, invention, and discovery. You are even learning from human descriptions of intelligence itself.
+
+You are not just fitting a dataset of observations about a specific problem. You are fitting a dataset containing the expressed cognitive behavior of a civilization.
+
+The broader the training distribution becomes, the harder it becomes to distinguish memorization, interpolation, and extrapolation from the outside. A model might never have seen the exact question on a benchmark, but it may have encountered thousands of structurally similar questions. It might have learned a genuine abstraction that solves all of them. Or it might be relying on a much narrower family of learned associations than we realize.
+
+<figure className="my-8">
+  <svg viewBox="0 0 640 285" role="img" aria-label="Conceptual comparison of small and large training distributions and genuinely out-of-distribution problems" className="w-full text-zinc-700 dark:text-zinc-300">
+    <g fontSize="13" fill="currentColor">
+      <text x="12" y="20" fontWeight="600">Small training distribution</text>
+      <text x="12" y="111" fontWeight="600">Large training distribution</text>
+      <text x="12" y="202" fontWeight="600">Extrapolation beyond familiar territory</text>
+    </g>
+    <g fill="#64748b" fillOpacity=".16" stroke="#64748b" strokeDasharray="5 4">
+      <ellipse cx="145" cy="58" rx="126" ry="29" />
+      <ellipse cx="270" cy="149" rx="251" ry="29" />
+      <ellipse cx="270" cy="240" rx="251" ry="29" />
+    </g>
+    <g fill="#64748b" opacity=".75">
+      {Array.from({length: 20}, (_, i) => <circle key={i} cx={145+Math.cos(i*2.4)*Math.sqrt((i+.5)/20)*112} cy={58+Math.sin(i*2.4)*Math.sqrt((i+.5)/20)*23} r="2.5" />)}
+      {[149, 240].map(y => Array.from({length: 90}, (_, i) => <circle key={y+i} cx={270+Math.cos(i*2.4)*Math.sqrt((i+.5)/90)*239} cy={y+Math.sin(i*2.4)*Math.sqrt((i+.5)/90)*23} r="2" />))}
+    </g>
+    <g fill="#0d9488">
+      {[70,180,300,420,490].map((x,i) => <rect key={x} x={x} y={52+i%3*5} width="7" height="7" transform={'rotate(45 '+(x+3.5)+' '+(55.5+i%3*5)+')'} />)}
+      {[70,180,300,420,490].map((x,i) => <rect key={x} x={x} y={143+i%3*5} width="7" height="7" transform={'rotate(45 '+(x+3.5)+' '+(146.5+i%3*5)+')'} />)}
+      {[548,580,613].map((x,i) => <rect key={x} x={x} y={234+i%3*5} width="7" height="7" transform={'rotate(45 '+(x+3.5)+' '+(237.5+i%3*5)+')'} />)}
+    </g>
+  </svg>
+  <figcaption className="text-sm">Conceptual illustration, not measured data. Gray dots represent training examples; teal diamonds represent evaluation problems. A larger training distribution may make more unseen test examples conceptually familiar without necessarily establishing extrapolation beyond that distribution.</figcaption>
+</figure>
+
+Strictly speaking, the phenomenon I am describing is not necessarily classical statistical overfitting. More data often improves generalization. Excellent in-distribution performance is not a failure, and a model can generalize to unseen examples without having memorized them.
+
+My concern is about generalization beyond the intellectual assumptions of the source distribution. What if we mistake extraordinarily comprehensive interpolation, including the application of real learned abstractions, for unrestricted intellectual generalization?
+
+That is a different hypothesis. It needs different tests.
+
+## 2. Humanity is both the training distribution and the evaluator
+
+This is the part of the argument that bothers me the most.
+
+Humans produce much of the training data. Humans design the benchmarks. Humans specify desirable behavior. Humans evaluate the answers. Increasingly, we also use models trained on human data to evaluate other models.
+
+There is a circularity to the process.
+
+<figure className="my-8">
+  <svg viewBox="0 0 600 310" role="img" aria-label="Circular feedback between human civilization, model training, model outputs and human evaluation" className="w-full text-zinc-700 dark:text-zinc-300">
+    <g fill="#64748b" fillOpacity=".12" stroke="#64748b" strokeOpacity=".7">
+      <rect x="185" y="8" width="230" height="65" rx="12" />
+      <rect x="372" y="120" width="220" height="65" rx="12" />
+      <rect x="185" y="232" width="230" height="65" rx="12" />
+      <rect x="8" y="120" width="220" height="65" rx="12" />
+    </g>
+    <g fill="currentColor" textAnchor="middle" fontSize="16">
+      <text x="300" y="34" fontWeight="600">Human civilization</text><text x="300" y="54" fontSize="13">Knowledge and behavior</text>
+      <text x="482" y="146" fontWeight="600">Model training</text><text x="482" y="166" fontSize="13">Prediction and rewards</text>
+      <text x="300" y="258" fontWeight="600">Model outputs</text><text x="300" y="278" fontSize="13">Reasoning and behavior</text>
+      <text x="118" y="146" fontWeight="600">Human evaluation</text><text x="118" y="166" fontSize="13">What seems intelligent?</text>
+      <text x="300" y="145" fontSize="13">Shared</text><text x="300" y="162" fontSize="13">priors</text>
+    </g>
+    <g fill="none" stroke="currentColor" strokeWidth="2" opacity=".6">
+      <path d="M425 40 Q480 45 480 110 M473 102 L480 110 L487 102" />
+      <path d="M480 195 Q480 263 425 263 M433 256 L425 263 L433 270" />
+      <path d="M175 263 Q118 263 118 195 M111 203 L118 195 L125 203" />
+      <path d="M118 110 Q118 40 175 40 M167 33 L175 40 L167 47" />
+    </g>
+  </svg>
+  <figcaption className="text-sm">The same civilization supplies much of the learning signal and the standards by which the resulting behavior is judged.</figcaption>
+</figure>
+
+In [The Machine That Agrees With You](/articles/2026/the-machine-that-agrees-with-you/), I explored how the fluency of AI can make us confuse validation with insight. This is a related problem at a much larger scale.
+
+Imagine a system that has become exceptionally good at replicating the intellectual behavior we associate with genius. It knows how a physicist writes, how a mathematician constructs a proof, how a software architect reasons, and how a philosopher challenges an assumption.
+
+We recognize the patterns of intelligence we already understand. We conclude that the system is intelligent because it exhibits the behaviors we associate with intelligence.
+
+That conclusion might be correct. But it does not independently demonstrate a general capacity to discover unfamiliar intellectual frameworks.
+
+The point is not that behavioral evaluation is useless. We can test whether a proof is correct or whether a program works. We can design problems with independent ground truth. The problem arises when the *recognizability* of the behavior itself becomes our evidence.
+
+<KeyPoint>The more accurately the mirror reflects us, the less capable we may be of recognizing it as a mirror.</KeyPoint>
+
+## 3. Crystallized intelligence and fluid intelligence
+
+There is a useful distinction in cognitive psychology between crystallized intelligence and fluid intelligence. I think the analogy is worth exploring, without assuming human psychometric constructs transfer directly to machines.
+
+| Crystallized intelligence | Fluid intelligence |
+| --- | --- |
+| Accumulated knowledge | Acquisition and use of new knowledge |
+| Recognition of familiar patterns | Discovery of unfamiliar patterns |
+| Application of established methods | Construction of new methods |
+| Retrieval of learned abstractions | Formation of new abstractions |
+| Solving familiar classes of problems | Adapting to fundamentally unfamiliar problems |
+
+I suspect frontier models have an unprecedented degree of accumulated, crystallized capability alongside a meaningful but uneven capacity for fluid adaptation.
+
+This may explain some of the bizarre inconsistencies we see. A model can discuss quantum chromodynamics, design a distributed system, explain evolutionary genetics, and produce sophisticated code. Then it struggles with an apparently elementary problem that has been presented in an unfamiliar form.
+
+In 2024, Apple's GSM-Symbolic research showed that modifying mathematical word problems, including introducing irrelevant information, could cause substantial performance degradation in the models tested [[1]](#ref-1).
+
+An especially interesting example came from ARC Prize's May 2026 analysis of GPT-5.5 and Opus 4.7. In unfamiliar interactive puzzle environments, learned analogies to other games sometimes led models toward incorrect interpretations of the rules [[2]](#ref-2). Their prior knowledge was not just failing to help. It was actively interfering with their interpretation of the environment.
+
+But there is an important update. ARC Prize's December 2026 retrospective reports substantial subsequent progress on ARC-AGI-3, including systems that create symbolic representations of game rules, retain what they learn, and test predictions before acting. The foundation is now investigating open-ended invention as a distinct challenge for ARC-AGI-4 [[3]](#ref-3).
+
+So I would not use the early ARC results to claim that today's models cannot adapt. They can, and the capability is improving rapidly. What interests me is that the path to improvement involves building and revising new representations from experience, rather than merely recalling a more appropriate existing analogy.
+
+That is exactly the sort of distinction this hypothesis should force us to investigate.
+
+## 4. Recombination is not the whole story of invention
+
+I think there are at least four useful categories of intellectual creativity. They are not a formal psychological taxonomy, nor are their boundaries perfectly clean.
+
+| Capability | Example |
+| --- | --- |
+| Reproduction | Explaining an established scientific theory |
+| Recombination | Combining existing technologies into a new product |
+| Extrapolation | Deriving a previously unknown consequence of an established theory |
+| Paradigm creation | Developing a different explanatory framework for reality |
+
+AI systems can demonstrably do the first three, to varying degrees. The fourth is where I remain particularly skeptical of our evidence.
+
+Consider Darwin. The significance of natural selection was not merely that he accumulated a larger collection of biological observations than his contemporaries. He helped establish a framework through which existing observations could be understood differently.
+
+Einstein's reconceptualization of space and time is another example. Both scientists drew heavily on prior ideas. But they did more than fill in a missing answer within an existing intellectual framework. They helped change the framework itself.
+
+Here is an experiment I would love to see.
+
+Train a language model on a carefully curated historical corpus, excluding every source published after 1850. Audit the entire pipeline for leakage, including post-training, reward models, tools, and evaluation prompts. Then give it access to observations and the ability to request experiments, releasing additional historical evidence in time order where appropriate.
+
+Could it independently develop natural selection? Discover the principles of Mendelian inheritance? Anticipate plate tectonics? Develop special relativity once the relevant later evidence becomes available? Recognize which deeply entrenched assumptions in the science of its era are wrong?
+
+I would not actually tell it to pursue any of those theories. That would already be providing the intellectual direction. I would give it a research budget, opportunities to explore, and the freedom to decide which questions are worth asking.
+
+There are obvious difficulties with this experiment. A nineteenth-century corpus would be much smaller than modern ones. The historical record would be incomplete, and experimental access would matter enormously. Modern architecture and evaluation design could themselves introduce hindsight. These factors would need controls, alongside comparisons with humans and different agent architectures.
+
+But the idea is to distinguish solving a supplied problem from identifying the problem in the first place.
+
+<KeyPoint>Discovering the right question is arguably a more significant intellectual capability than answering it.</KeyPoint>
+
+I would find this more informative than another demonstration of a model outperforming a PhD student at answering established examination questions.
+
+## 5. The distribution of creativity matters
+
+There is empirical work that lends support to the concern, although none of it establishes the entire civilizational overfitting hypothesis.
+
+**Individual creativity versus collective diversity.** In a 2024 Science Advances study, Doshi and Hauser found that AI assistance improved evaluations of individual short stories while making the collection of stories more similar [[4]](#ref-4). Individual improvement and collective novelty are not the same thing.
+
+**The ideation-execution gap.** In 2025, Si and colleagues recruited 43 researchers to implement research proposals originating either from AI or human experts. The initial advantage of AI-generated ideas shrank after execution, and human ideas ranked higher on several aggregated measures [[5]](#ref-5). An idea that sounds novel is not necessarily an idea that produces novel or effective research.
+
+**NoveltyBench.** A 2025 evaluation of 20 language models found that their responses were less diverse than human writers' responses. Within some model families, larger models were less diverse than smaller ones [[6]](#ref-6). Diversity is not identical to creativity, but it is a relevant dimension of creative exploration.
+
+**Research taste.** A July 2026 preprint compared the distribution of AI-generated research ideas with that of published human research. The generated proposals leaned disproportionately toward connecting existing areas and synthesizing methods, while the human reference set displayed a wider variety of approaches [[7]](#ref-7). The comparison has limitations: published research and proposed ideas have undergone different selection processes.
+
+The common thread is not that AI cannot create something new. It is that the *distribution* of its creative output might differ systematically from that of humans.
+
+A thousand agents generating individually impressive ideas is less interesting if they all converge on the same small region of the intellectual landscape.
+
+And if millions of people begin relying on systems with similar learned priors, I wonder what happens to the diversity of human thought itself. We could become more productive individually while becoming less intellectually diverse collectively.
+
+## 6. Post-training might exacerbate the problem
+
+Pretraining teaches a model to predict its data. Modern frontier models then undergo additional training to make them more capable, useful, and aligned with desired behaviors. Anthropic describes substantial post-training for Opus 4.8 in its public documentation [[8]](#ref-8).
+
+Some post-training uses human preferences, directly or indirectly. Some uses verifiable rewards, environmental interaction, synthetic data, and other signals. Those objectives are not interchangeable.
+
+I am particularly interested in what happens when human preferences are used to determine the quality of intellectual output.
+
+Humans are not necessarily good judges of unprecedented ideas. We tend to favor things that are comprehensible, coherent, recognizable, and compatible with our existing conceptual frameworks. A genuinely unfamiliar proposal might look nonsensical before its implications are understood.
+
+Of course, most nonsensical proposals really are nonsense. The point is not to reward incoherence. It is to distinguish ideas that are wrong from ideas that are merely unfamiliar.
+
+A 2025 study on verbalized sampling identifies typicality bias in preference data as one contributor to reduced output diversity following alignment. The same work demonstrates that prompting can recover some of that diversity, so the effect is not necessarily a permanent loss of underlying capability [[9]](#ref-9).
+
+<figure className="my-8">
+  <svg viewBox="0 0 600 240" role="img" aria-label="Illustrative broad response distribution and narrower preference-optimized distribution around typical ideas" className="w-full text-zinc-700 dark:text-zinc-300">
+    <path d="M48 190 H575 M48 190 V16" stroke="currentColor" opacity=".5" fill="none" />
+    <path d="M48 190 C135 190 170 105 310 105 C450 105 485 190 575 190 Z" fill="#64748b" fillOpacity=".13" />
+    <path d="M48 190 C135 190 170 105 310 105 C450 105 485 190 575 190" fill="none" stroke="#64748b" strokeWidth="2" strokeDasharray="6 4" />
+    <path d="M48 190 C230 190 240 25 310 25 C380 25 390 190 575 190 Z" fill="#0d9488" fillOpacity=".13" />
+    <path d="M48 190 C230 190 240 25 310 25 C380 25 390 190 575 190" stroke="#0d9488" strokeWidth="3" fill="none" />
+    <g fill="currentColor" fontSize="12">
+      <text x="48" y="211">Unconventional</text><text x="310" y="211" textAnchor="middle">Typical</text><text x="575" y="211" textAnchor="end">Unconventional</text>
+      <text x="310" y="232" textAnchor="middle">Conceptual approaches</text><text x="13" y="105" transform="rotate(-90 13 105)" textAnchor="middle">Relative probability</text>
+    </g>
+  </svg>
+  <figcaption className="text-sm">Illustrative hypothesis, not empirical measurements. The dashed gray curve represents broader generation; the teal curve represents preference optimization concentrating responses around familiar approaches. Unconventional ideas are not necessarily better, but excessive concentration could limit exploration.</figcaption>
+</figure>
+
+If some of the most transformative ideas lie in the tails of the distribution, we should be very careful about training models to suppress those tails.
+
+There is a paradox here.
+
+<Callout label={'The alignment paradox'}>We might be training AI to become more impressive to humans while simultaneously making it less intellectually independent of them.</Callout>
+
+## 7. Modeling reality versus modeling human interpretations of reality
+
+Humans have access to a source of information that exists independently of our collective beliefs: reality itself.
+
+Reality does not care about scientific consensus. It does not care about literature, conventions, preferences, or the authority of the person making a claim. When an experiment contradicts a well-established theory, the experiment provides a signal that can force us to change our understanding.
+
+A traditional language model learns primarily from recorded representations of reality. Those representations include some raw observations and formal structures, but much of the material is already filtered through human cognition.
+
+<figure className="my-8">
+  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+    <div className="rounded-xl border border-zinc-300 p-4 text-center dark:border-zinc-700">
+      <strong>Human scientific discovery</strong>
+      <p>Physical reality</p><p aria-hidden="true">↓</p><p>Observation and experimentation</p><p aria-hidden="true">↓</p><p>Human interpretation</p><p aria-hidden="true">↓</p><p>Scientific knowledge</p>
+    </div>
+    <div className="rounded-xl border border-zinc-300 p-4 text-center dark:border-zinc-700">
+      <strong>Traditional language-model learning</strong>
+      <p>Scientific knowledge</p><p aria-hidden="true">↓</p><p>Recorded interpretations</p><p aria-hidden="true">↓</p><p>Statistical representation</p><p aria-hidden="true">↓</p><p>Generated intellectual output</p>
+    </div>
+  </div>
+  <figcaption className="text-sm">A simplified distinction between direct empirical feedback and learning from the recorded products of cognition. Modern agentic and multimodal systems can combine both pathways.</figcaption>
+</figure>
+
+A model can learn the scientific method. It can learn how scientists describe challenging established ideas. It can simulate scientific disagreement. It may even learn abstractions that correspond to real features of the world.
+
+But that is not the same thing as having an ongoing relationship with the phenomena being investigated.
+
+This is why I think autonomous experimentation, world models, reinforcement learning, environmental interaction, and continual learning are so important. A system needs a mechanism for discovering that humanity's understanding of something is wrong, not merely a mechanism for recalling that humans have previously disagreed about it.
+
+As a software engineer, I see a small version of this distinction every day. A convincing explanation of why a program works is useful. Running the program against a sufficiently demanding test is better. Finding a counterexample that neither the developer nor the model anticipated is better still.
+
+Feedback from outside the language model's own distribution of plausible answers changes the problem.
+
+## 8. The strongest arguments against this hypothesis
+
+I do not think it is reasonable to call frontier models enormous memorization engines and leave it at that. There are serious objections to the position I am developing.
+
+### Prediction can produce genuine abstractions
+
+The most efficient way to predict a complicated distribution may be to learn the mechanisms that generate it.
+
+Learning the principles of arithmetic is fundamentally more useful than memorizing a lookup table of arithmetic problems. A model can learn an algorithm through prediction, even if nobody explicitly programmed that algorithm.
+
+A 2025 ICLR study tracing capabilities back to pretraining data found that scaling increased memorization on factual question answering in its experiments, but increased generalization on translation and reasoning tasks [[10]](#ref-10).
+
+This is an important objection. Scale does not necessarily mean more rote memorization. It can mean more powerful abstractions.
+
+### AI systems have made genuinely novel discoveries
+
+Google DeepMind's AlphaEvolve has found new algorithms for matrix multiplication and improved other mathematical and computational solutions [[11]](#ref-11).
+
+The architecture is especially interesting. It combines language-model generation with evolutionary search and automated evaluation. It proposes candidates, evaluates them against objective criteria, and uses the results to guide further exploration.
+
+This is genuine novelty, not merely a persuasive description of novelty. The fact that a system uses a learned prior does not invalidate a new result that can be independently verified.
+
+I would distinguish the language model from the entire discovery system. An external evaluator can help the system escape some of its learned expectations. AlphaEvolve is evidence against a strong claim that AI cannot invent, and evidence for the importance of mechanisms that allow AI to test and refine what it proposes.
+
+### Humans are also products of a training distribution
+
+We should not exempt ourselves.
+
+Our intellectual development depends on culture, education, language, prior discoveries, and social reinforcement. Most inventions involve recombination. Even paradigm-changing scientists built on earlier work.
+
+The difference between human and machine creativity may be a difference in mechanisms, learning efficiency, and exploration rather than an entirely separate category of intelligence.
+
+And in a 2025 ICLR study involving more than 100 NLP researchers, AI-generated research proposals received higher novelty ratings than expert-generated proposals, while displaying weaknesses in feasibility and diversity [[12]](#ref-12). That result should not be dismissed simply because it conflicts with my suspicion. The later execution study is useful precisely because it interrogates the earlier finding rather than pretending it never happened.
+
+The evidence is mixed. That is what makes the question interesting.
+
+## 9. What should we observe if civilizational overfitting is real?
+
+A hypothesis should give us predictions that could turn out to be wrong.
+
+| Prediction | Expected observation |
+| --- | --- |
+| Benchmark inflation | Performance on conventional intellectual benchmarks improves faster than independent discovery capability. |
+| Prior knowledge interference | Unfamiliar systems that superficially resemble familiar ones produce more errors than suitable controls. |
+| Creative convergence | Independent agents repeatedly converge on similar solutions despite instructions to innovate. |
+| Paradigm dependence | Models excel within established frameworks but struggle to independently replace them. |
+| Disproportionate knowledge acquisition | Additional training data improves knowledge breadth faster than adaptation to genuinely unfamiliar environments. |
+| Benefits from external grounding | Experimentation, simulation, and independent verification substantially increase originality relative to matched baselines. |
+| Collective intellectual homogenization | Widespread AI assistance reduces the diversity of human intellectual output, even when individual quality improves. |
+
+We could test these with procedurally generated worlds, historical data cutoffs, independently verifiable open problems, matched-compute comparisons between agent architectures, and blinded evaluations that measure the diversity of approaches as well as the correctness of outcomes.
+
+Controls matter: a difficult out-of-distribution task is not, by itself, evidence of overfitting. We would need to rule out inadequate exploration budgets, weak interfaces, insufficient memory, poor reward design, and other explanations. Likewise, increasingly strong performance on adaptation tasks and independent paradigm-level discoveries would weaken the hypothesis.
+
+We also lack complete access to the training corpora, weights, and methods of proprietary models such as Opus 4.8. I cannot quantify how much of their performance is due to memorization, learned abstractions, or other training mechanisms. I am not proposing civilizational overfitting as an established scientific diagnosis of a particular model.
+
+I am proposing it as a way of asking a better question about the limits of what we are building.
+
+## 10. The resolution of the mirror
+
+I increasingly find it useful to think of frontier language models as compressed statistical representations of human civilization.
+
+They contain representations of our knowledge, reasoning, creativity, psychological tendencies, disagreements, prejudices, and intellectual history. They can navigate that representation with extraordinary sophistication. They can connect areas of human knowledge that no single human has the expertise to connect.
+
+That is an incredible capability in its own right.
+
+But I am not convinced that the ability to navigate the intellectual space of humanity is equivalent to the ability to independently expand it.
+
+And I am particularly concerned that our measurements of progress toward artificial general intelligence are so often based on increasingly sophisticated demonstrations of behaviors that are already characteristic of human intelligence.
+
+Perhaps we are measuring something real, but not quite what we think we are measuring.
+
+Perhaps, to a significant extent, we are measuring the resolution of the mirror.
+
+The failure, if there is one, may not be exclusively in the model. It may also be in our ability to evaluate it.
+
+A system that can reproduce every recognizable expression of human intelligence could become practically indistinguishable from broadly capable intelligence in ordinary human interaction while retaining significant limitations in unfamiliar intellectual territory.
+
+What would most persuade me otherwise is not a model that passes every examination humanity has ever written.
+
+It would be a system that independently discovers something fundamentally important that humanity had not thought to investigate, develops a framework we had not previously established, and demonstrates through evidence that it is correct.
+
+That is a deliberately demanding test. Humans rarely meet it themselves. It is not a necessary definition of intelligence, nor would a single discovery settle every question about generalization. But repeated successes would be extraordinarily persuasive evidence of the particular capability I care about here.
+
+The ultimate test of artificial intelligence, for me, is not whether it can think like us.
+
+**It is whether it can discover how to think in ways that we have not yet imagined.**
+
+## References
+
+1. <span id="ref-1"></span> Mirzadeh et al. (2024; ICLR 2025), “GSM-Symbolic: Understanding the Limitations of Mathematical Reasoning in Large Language Models.” [Apple Machine Learning Research](https://machinelearning.apple.com/research/gsm-symbolic).
+2. <span id="ref-2"></span> ARC Prize (May 2026), “Analyzing GPT-5.5 & Opus 4.7 with ARC-AGI-3.” [Analysis](https://arcprize.org/blog/arc-agi-3-gpt-5-5-opus-4-7-analysis).
+3. <span id="ref-3"></span> ARC Prize (December 2026), “ARC Prize 2026 Results and Analysis.” [Retrospective](https://arcprize.org/blog/arc-prize-2026-results-analysis).
+4. <span id="ref-4"></span> Doshi and Hauser (2024), “Generative AI enhances individual creativity but reduces the collective diversity of novel content.” Science Advances. [DOI](https://doi.org/10.1126/sciadv.adn5290).
+5. <span id="ref-5"></span> Si, Hashimoto and Yang (2025), “The Ideation-Execution Gap: Execution Outcomes of LLM-Generated versus Human Research Ideas.” [arXiv](https://arxiv.org/abs/2506.20803).
+6. <span id="ref-6"></span> Zhang et al. (2025), “NoveltyBench: Evaluating Language Models for Humanlike Diversity.” [arXiv](https://arxiv.org/abs/2504.05228).
+7. <span id="ref-7"></span> Chen, Zhao and Cohan (2026), “Measuring the Gap Between Human and LLM Research Ideas.” Preprint. [arXiv](https://arxiv.org/abs/2607.01233).
+8. <span id="ref-8"></span> Anthropic (2026), Claude Opus 4.8 system card and training disclosures. [Model system cards](https://www.anthropic.com/system-cards).
+9. <span id="ref-9"></span> Zhang et al. (2025), “Verbalized Sampling: How to Mitigate Mode Collapse and Unlock LLM Diversity.” [arXiv](https://arxiv.org/abs/2510.01171).
+10. <span id="ref-10"></span> “Generalization v.s. Memorization: Tracing Language Models’ Capabilities Back to Pretraining Data.” ICLR 2025. [Conference proceedings](https://proceedings.iclr.cc/paper_files/paper/2025/hash/7cdf000d22c6cda21f3cbd7467aaf26f-Abstract-Conference.html).
+11. <span id="ref-11"></span> Google DeepMind (2025), “AlphaEvolve: A Gemini-powered coding agent for designing advanced algorithms.” [Research announcement](https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/) and [technical report](https://arxiv.org/abs/2506.13131).
+12. <span id="ref-12"></span> Si et al. (2025), “Can LLMs Generate Novel Research Ideas? A Large-Scale Human Study with 100+ NLP Researchers.” ICLR 2025. [Conference proceedings](https://proceedings.iclr.cc/paper_files/paper/2025/hash/ea94957d81b1c1caf87ef5319fa6b467-Abstract-Conference.html).
