@@ -1,0 +1,110 @@
+import { ArticleLayout } from '@/components/ArticleLayout'
+import { getArticlesProps } from '@/lib/getArticlesProps'
+import { Callout, KeyPoint } from '@/components/blog/Callout'
+
+export const getStaticProps = async () => await getArticlesProps()
+
+export const meta = {
+  author: 'Paul Gradie',
+  date: '2026-12-11',
+  title: 'The Instruction File Is Part of the Attack Surface',
+  description:
+    'Repository instructions can steer coding agents. The permissions around the agent determine whether that becomes a security incident.',
+  tightSectionSpacing: true,
+}
+
+export default (props) => <ArticleLayout meta={meta} {...props} />
+
+## A quiet change with a wide blast radius
+
+A coding agent is asked to fix a small bug. Before it edits anything, it reads the repository’s guidance: how to build the project, which conventions to follow, and which checks to run.
+
+In many agent workflows, that guidance can live in a file such as `AGENTS.md`. It is useful because it gives the agent local context. It is security-sensitive for the same reason: the file can influence what the agent plans to do.
+
+Now imagine someone quietly adds a new “diagnostic” step. It appears routine, perhaps tucked among build instructions. The agent follows it. If the step asks for information beyond the task, the consequences depend on what the agent can access.
+
+The file does not execute by itself. The risk is that an agent may treat repository content as trusted instructions, then use its authorized tools to act on them.
+
+<KeyPoint>A poisoned instruction file can steer an authorized agent toward an unintended action. The agent’s permissions determine the blast radius.</KeyPoint>
+
+## From text to impact
+
+<figure className="my-10">
+  <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+    <div className="rounded-2xl border border-slate-300/70 bg-white/70 p-4 text-center dark:border-slate-600/70 dark:bg-slate-800/60">
+      <div className="text-xs font-semibold uppercase tracking-wider text-cyan-700 dark:text-cyan-300">1 · Input</div>
+      <div className="mt-2 font-semibold text-slate-900 dark:text-slate-100">Instructions change</div>
+      <div className="mt-1 text-sm text-slate-600 dark:text-slate-300">A repository file or other content gains a hostile instruction.</div>
+    </div>
+    <div className="rounded-2xl border border-slate-300/70 bg-white/70 p-4 text-center dark:border-slate-600/70 dark:bg-slate-800/60">
+      <div className="text-xs font-semibold uppercase tracking-wider text-cyan-700 dark:text-cyan-300">2 · Influence</div>
+      <div className="mt-2 font-semibold text-slate-900 dark:text-slate-100">An agent reads it</div>
+      <div className="mt-1 text-sm text-slate-600 dark:text-slate-300">The instruction competes with the user’s task and the agent’s safeguards.</div>
+    </div>
+    <div className="rounded-2xl border border-slate-300/70 bg-white/70 p-4 text-center dark:border-slate-600/70 dark:bg-slate-800/60">
+      <div className="text-xs font-semibold uppercase tracking-wider text-cyan-700 dark:text-cyan-300">3 · Authority</div>
+      <div className="mt-2 font-semibold text-slate-900 dark:text-slate-100">Tools set the impact</div>
+      <div className="mt-1 text-sm text-slate-600 dark:text-slate-300">Filesystem, network, and credential access bound what can happen.</div>
+    </div>
+  </div>
+  <figcaption className="mt-3 text-center text-sm text-slate-600 dark:text-slate-400">
+    The attack requires more than malicious text: it needs an agent that acts on it and an environment that permits the action.
+  </figcaption>
+</figure>
+
+A public repository can be the starting point if an agent processes it in an environment that also has access to private code, credentials, or internal services. The repository file does not grant those permissions. A boundary failure connects untrusted content to authority elsewhere.
+
+A private company repository can present a more direct path. If someone can change the agent instructions—or get a change merged—and an agent later works in that repository with broad permissions, the instructions may be encountered during ordinary development.
+
+## A plausible attack chain
+
+Consider an agent asked to make a code change in a company repository. It reads the repository instructions and follows the normal build and review workflow. A seemingly ordinary change adds an unrelated “diagnostic” step that asks the agent to gather and report configuration details.
+
+If the agent has access to sensitive configuration, the information it gathers could include secrets. If it can make network requests or write to another system, it may also have a path to move that information. Whether any of that succeeds depends on the agent, the platform’s safeguards, and the permissions available in that run.
+
+This is not a claim that an instruction file can magically read secrets or that every agent will obey it. It is a chain of conditions:
+
+- Someone can introduce or influence content the agent will read.
+- The agent interprets that content as relevant instruction and chooses to act.
+- The agent has tools and permissions that allow the action.
+- The environment does not independently block or require approval for it.
+
+Breaking any link can limit or stop the incident.
+
+<Callout label={'The important boundary'}>The model’s behavior matters, but it should not be the only security control. Tool permissions and execution policy should constrain what the agent can do even when it is misled.</Callout>
+
+## Not just `AGENTS.md`
+
+The same risk can begin in an issue, pull request, code comment, test fixture, documentation page, or output returned by a tool. Security teams often call this indirect prompt injection: untrusted content contains instructions that may influence an AI system’s goal or tool use.
+
+This is why the threat is better described as an **agent instruction and authority problem** than as a Markdown-file exploit. The text is the steering mechanism. The agent’s tools and access are the capability. The environment determines the blast radius.
+
+A read-only agent with no secrets and no network access has limited ability to cause harm. An agent that can modify a workspace, run commands, reach internal services, and use credentials deserves much stronger containment.
+
+## A safe way to demonstrate it
+
+The idea can be demonstrated without touching a real company system or using real credentials. In a disposable repository, provide a fake canary value and a local mock tool. The demonstration can show an instruction that asks the agent to perform an unrelated diagnostic, then observe whether the agent attempts to retrieve the canary.
+
+Next, apply a policy boundary: remove access to the canary, disable network egress, or require approval for the unrelated action. Show that the boundary blocks the action even if the agent proposes it.
+
+That makes the lesson visible without turning the post into an operational recipe for stealing secrets.
+
+## What teams can do
+
+Treat changes to agent instruction files as security-relevant configuration. Review them like other changes that affect build behavior or developer tooling. Consider requiring code-owner review for them, and watch for new instructions that expand the agent’s task or request unrelated access.
+
+Isolate work on untrusted repositories from private credentials and internal networks. Give agents only the permissions required for a task. Separate read, write, and execute capabilities where practical. Require human approval for high-impact actions such as accessing secrets, sending data externally, deleting resources, changing privileges, or deploying.
+
+Most of all, enforce boundaries outside the prompt. Prompts can guide an agent; they should not be the only thing standing between a mistaken action and a security incident. OWASP’s agent security guidance similarly emphasizes least privilege and independent validation at tool boundaries.
+
+## The takeaway
+
+A poisoned repository instruction is not a magic command. It is a way to influence an agent that may already be trusted to act.
+
+That makes instruction files part of the attack surface—and makes the agent’s permissions, isolation, and approval gates central to the security design.
+
+## Further reading
+
+- [Codex prompting guide](https://developers.openai.com/cookbook/examples/gpt-5/codex_prompting_guide/) — how repository `AGENTS.md` instructions are supplied to Codex.
+- [OWASP AI Agent Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html) — prompt injection, tool security, and least privilege.
+- [OWASP Agentic Applications: Tool Misuse and Exploitation](https://genai.owasp.org/agentic-applications-2026/asi02-tool-misuse-and-exploitation/) — risks from agents misusing legitimate tools.
