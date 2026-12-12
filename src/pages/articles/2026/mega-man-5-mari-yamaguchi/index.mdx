@@ -1,4 +1,5 @@
 import { ArticleLayout } from '@/components/ArticleLayout'
+import { MusicLineage, HarmonyFigures, NesWaveforms, RoadToMegaMan, AlbumListening } from '@/components/blog/MegaManLineage'
 import { ListeningVideo } from '@/components/blog/ListeningGuide'
 import { getArticlesProps } from '@/lib/getArticlesProps'
 
@@ -58,6 +59,31 @@ The opening makes a dramatic statement fast. My ear catches the upper phrase fir
 
 ## A musical lineage with several routes in
 
+The question is one of **musical evolution**: not simply what sounds like Mega Man, but what traditions existed before it that made these melodies possible in 1992. The closest musical ancestor I can identify is instrumental jazz-rock fusion as interpreted by Japanese musicians, combined with Japanese popular melody and electronic music. The compositional language and the electronic sound have separate histories which converged in Japanese game music.
+
+<MusicLineage />
+
+If we trace the musical DNA further back, we arrive at African-American jazz, blues, soul and funk. Rather than following only the branch that produced conventional rock, we follow the branch that produced electric jazz and fusion. Chiptune is a medium as much as a genre: the NES could play blues, reggae or classical music too. The musical vocabulary is what interests me.
+
+<MusicLineage deep />
+
+### The pivotal mutation: jazz goes electric
+
+In the late 1960s and early 1970s, musicians including Miles Davis, Chick Corea, Herbie Hancock and Weather Report incorporated electric bass, synthesizers, electric pianos and rock and funk grooves alongside jazz harmony. This made instrumental music that could be intricate, rhythmic, energetic and futuristic at once.
+
+| Year | Recording | What to listen for |
+| --- | --- | --- |
+| 1970 | [Miles Davis – Bitches Brew](https://www.youtube.com/results?search_query=Miles+Davis+Bitches+Brew) | Electric jazz textures |
+| 1973 | [Herbie Hancock – Chameleon](https://www.youtube.com/results?search_query=Herbie+Hancock+Chameleon) | Synthetic bass and funk |
+| 1976 | [Return to Forever – Medieval Overture](https://www.youtube.com/results?search_query=Return+to+Forever+Medieval+Overture) | Intricate, game-like melodic phrases |
+| 1976 | [Jeff Beck – Led Boots](https://www.youtube.com/results?search_query=Jeff+Beck+Led+Boots) | Guitar, keyboards and rhythmic complexity |
+| 1977 | [Weather Report – Birdland](https://www.youtube.com/results?search_query=Weather+Report+Birdland) | A memorable instrumental hook |
+| 1977 | [Lee Ritenour – Captain Fingers](https://www.youtube.com/results?search_query=Lee+Ritenour+Captain+Fingers) | Melodic instrumental fusion |
+
+Medieval Overture is particularly revealing: imagine those opening synthesizer phrases expressed as NES pulse waves.
+
+
+
 American jazz-rock and jazz-funk offer a way to hear some of the vocabulary before the Japanese records. Herbie Hancock's *Head Hunters* in 1973 puts electric keyboards and synth bass into music built around groove. “Chameleon” makes the bass line itself something you can sing. Weather Report's “Birdland,” from *Heavy Weather* in 1977, is another model of instrumental music with an immediately recognizable hook and a lot happening around it. The useful connection to *Mega Man* is a set of musical tools. A bassist can propel the piece and comment on the lead. A chord change can be an event of its own. Instrumental music can hit with the immediacy of a pop single. [Hancock’s Head Hunters notes](https://www.herbiehancock.com/music/discography/album/head-hunters/) · [Weather Report discography](https://www.weatherreportdiscography.org/heavy-weather/)
 
 Japanese fusion bands made especially vivid use of that vocabulary. In The Square and Casiopea I hear a tendency to put melody out in front and keep syncopation, clean electric tone, and harmonic movement active beneath it. The longer listening route includes **“Truth”** for The Square at its most urgent and **“Galactic Funk”** for just how much a Casiopea bass-and-drum performance can say around a riff. Iceland's Mezzoforte gets at a similar combination of pop melody and ensemble precision in **“Garden Party.”** It's a useful check on the geography. Some of the qualities I hear as Japanese fusion were part of a much wider conversation among electric instrumental bands. [“Truth” in the 2003 crossover concert](https://www.youtube.com/watch?v=_GslWrOi4iE&t=9243s) · [Casiopea’s “Galactic Funk”](https://www.youtube.com/watch?v=SsWJUKRRM9c) · [Mezzoforte’s “Garden Party”](https://www.youtube.com/watch?v=Brk_GByvouY)
@@ -78,7 +104,59 @@ Yellow Magic Orchestra offers a second route in. In **“Rydeen”**, from *Soli
   <figcaption className="mt-3 text-sm text-muted">A map of musical comparisons. It traces audible relationships from records to the game without assigning a listening history to Yamaguchi.</figcaption>
 </figure>
 
+### T-Square: when fusion puts melody first
+
+Founded in 1976 by guitarist Masahiro Ando as The Square, the band combined the complexity of fusion with an almost pop-like commitment to memorable melodies. Ando's musical background includes the Beatles, electric jazz, the Crusaders, Jeff Beck and Lee Ritenour. His approach makes the tune itself the attraction, rather than treating it merely as a framework for improvisation. Electronic wind instruments such as the Lyricon and later EWI added a bridge between expressive playing and synthetic timbre.
+
+<AlbumListening entries={[
+ ['1984','The Square','Japanese Soul Brothers','Adventures','Energetic, technical interaction between melody and rhythm section.'],
+ ['1985','The Square','Omens of Love','R.E.S.O.R.T.','Hirotaka Izumi’s soaring melody and optimistic, bittersweet chord changes.'],
+ ['1986','The Square','Takarajima','S.P.O.R.T.S.','Izumi’s sentimental, uplifting instrumental writing.'],
+ ['1987','The Square','Truth','Truth','Fast, futuristic, driving and heroic; released the year of the original Mega Man.'],
+ ['1989','T-Square','Big City','Wave','Polished electronic instrumentation and melodic phrasing.']
+]} />
+
+### Casiopea: when every instrument becomes a voice
+
+Casiopea's classic lineup was Issei Noro (guitar), Minoru Mukaiya (keyboards), Tetsuo Sakurai (bass) and Akira Jimbo (drums). Their ensemble arrangements and rhythmic sophistication offer a particularly useful model for understanding the independence of the voices in a game soundtrack. Where The Square makes the emotional melody especially obvious, Casiopea shows how much movement can happen beneath it.
+
+<AlbumListening entries={[
+ ['1979','Casiopea','Time Limit','Casiopea','Independent parts and constant motion around a clear phrase.'],
+ ['1979','Casiopea','Asayake','Super Flight','Morning glow: euphoric instrumental melody.'],
+ ['1981','Casiopea','Galactic Funk','Cross Point','Rapid bass notes and syncopation; imagine the bass as a triangle wave.'],
+ ['1982','Casiopea','Domino Line','Mint Jams','An outstanding example of independent parts coming together.'],
+ ['1983','Casiopea','Looking Up','Photographs','Expressive melodic writing and cinematic forward motion.'],
+ ['1982','Mezzoforte','Garden Party','Surprise Surprise','Icelandic fusion and a documented early Mega Man influence.'],
+ ['1987','Toshiki Kadomatsu','Sea Line','Sea Is a Lady','Optimistic instrumental pop and polished fusion production.']
+]} />
+
+### Yellow Magic Orchestra: the electronic branch
+
+YMO, formed in 1978 by Haruomi Hosono, Ryuichi Sakamoto and Yukihiro Takahashi, explored what musical expression could become when computers were integral to composition. Where Casiopea demonstrates human ensemble virtuosity, YMO makes the precision of electronic sequencing part of the expression itself.
+
+<AlbumListening entries={[
+ ['1978','Yellow Magic Orchestra','Firecracker','Yellow Magic Orchestra','Electronic sequencing and game-like timbres.'],
+ ['1978','Yellow Magic Orchestra','Computer Game','Yellow Magic Orchestra','An explicit encounter between arcade sounds and electronic music.'],
+ ['1979','Yellow Magic Orchestra','Rydeen','Solid State Survivor','Heroic electronic instrumental melody.'],
+ ['1979','Yellow Magic Orchestra','Technopolis','Solid State Survivor','Futuristic urban electronic music.'],
+ ['1979','Yellow Magic Orchestra','Behind the Mask','Solid State Survivor','Catchy melody and technological atmosphere.']
+]} />
+
 There are other neighboring sounds. A progressive-rock player would recognize the interest in making an instrumental theme feel like a journey. Anime openings made a virtue of grabbing you quickly with a melody that could establish a whole world's emotional pitch. Even the word *synthwave*, which I reach for now, points to a later style that grew out of people looking back at the electronic sounds of the era. It is a fair description of a feeling. The fusion and technopop records are where I go to look for earlier examples of the musical decisions I recognize.
+
+## What makes the harmony so compelling?
+
+The sound chip is not the whole explanation. A melody can remain simple while the harmony underneath continuously changes its emotional meaning. An illustrative minor-key loop moves through Am7, Fmaj7, G and Em7. The minor tonic, warm major seventh and movement away from home can produce an ambiguous feeling: energetic without being entirely happy, melancholic without being depressing.
+
+Extended chords add color: C major contains C, E and G; Cmaj7 adds B; Cmaj9 adds D; Cm9 uses E-flat and B-flat instead. On an NES the ear can assemble those harmonies across time rather than hearing every pitch simultaneously.
+
+<HarmonyFigures />
+
+The third diagram holds E constant while the accompaniment changes its function. A major third becomes a fifth, then a major seventh, then a ninth. The note itself has not changed. Its relationship to everything around it has.
+
+Modal interchange offers another example: Cmaj7 → A-flat maj7 → B-flat → Cmaj7. The borrowed chords from C minor can create cinematic movement before returning home. Secondary dominants briefly point toward other tonal centers; chromatic bass movement connects harmonies by semitone; inversions change which note sits at the bottom; motivic development reuses a small melodic idea in new contexts.
+
+These examples are teaching illustrations, not a transcription of Yamaguchi's introduction. Community transcriptions provide a starting point for closer investigation: [Gyro Man](https://www.hooktheory.com/theorytab/view/mari-yamaguchi/mega-man-5---gyro-man-stage), [Dark Man](https://www.hooktheory.com/theorytab/view/mari-yamaguchi/mega-man-5---dark-man-stage), [Crystal Man](https://www.hooktheory.com/theorytab/view/mari-yamaguchi/mega-man-5---crystal-man-stage), and [Ending](https://www.hooktheory.com/theorytab/view/mari-yamaguchi/mega-man-5---ending). They are not official scores.
 
 ## What the NES made possible
 
@@ -102,6 +180,10 @@ The NES's Ricoh 2A03 audio hardware gives a composer two pulse channels, a trian
   <figcaption className="mt-3 text-sm text-muted">Typical NES scoring roles. This is a guide to hearing the layers, rather than a transcription of which channels are active at each moment.</figcaption>
 </figure>
 
+<NesWaveforms />
+
+Imagine writing music in a modern DAW with only three monophonic synthesizers and percussion. No massive pads, layered instruments or lush reverb tails. Arpeggiation implies chords; counterpoint creates independent complementary melodies; melodic basslines define harmony; a second channel can simulate delay; duty-cycle changes alter the pulse timbre; and voice leading makes the transitions between chords intelligible. Every note has to earn its place. The cartridge essentially contains an executable musical score, synthesized in real time.
+
 What happens when you hear a chord that the machine lacks the voices to play simultaneously? Suppose a bass hits C, the lead lands on B, and the second voice moves through E and G. Your ear can assemble a C major seventh out of notes presented across time. Put A in the bass and hold some of that upper material and the very same notes take on a different meaning. This is an illustrative example, with pitches chosen to show the principle. What matters in the game is that the bass and the middle voice keep feeding your ear information while the melody stays legible. You can also imply a suspension by holding a sound across the bass change and resolving it later. A brief silence can make room for a response as effectively as a new instrument can.
 
 The preservation record credits Yoshihiro Sakaguchi's NES sound driver and describes Capcom composers entering notes and commands in a custom Music Macro Language. It's a very different interface from hearing a band play the parts back in the room. In that environment, note length, rests, articulation, and the way the channels trade jobs are part of writing the music itself. Imagine taking a phrase that might go to a guitar, a second line that might go to keys, and a bass part, and trying to preserve the argument between them with the sounds of two pulses and a triangle. That's the level at which the comparison with Casiopea gets interesting to me. [Yamaguchi’s documented audio development tools](https://www.vgmpf.com/Wiki/index.php?title=Mari_Yamaguchi#Audio_Development)
@@ -115,6 +197,67 @@ I find it helpful to leave the opening and try a few different Robot Masters. **
 [Stage Select at 2:00](https://www.youtube.com/watch?v=TwDBwb4pzdI&t=120s) · [Gravity Man at 2:32](https://www.youtube.com/watch?v=TwDBwb4pzdI&t=152s) · [Wave Man at 5:10](https://www.youtube.com/watch?v=TwDBwb4pzdI&t=310s) · [Star Man at 10:18](https://www.youtube.com/watch?v=TwDBwb4pzdI&t=618s) · [Charge Man at 12:01](https://www.youtube.com/watch?v=TwDBwb4pzdI&t=721s) · [Dark Man at 19:30](https://www.youtube.com/watch?v=TwDBwb4pzdI&t=1170s)
 
 <ListeningVideo videoId="We6Ffon4dA0" title="the NES Mega Man openings in sequence" start={7} end={654} caption="A fan compilation for comparing the earlier games with Yamaguchi’s opening at 9:27." />
+
+### The composers who established the vocabulary
+
+| Game | Year | Principal composer(s) |
+| --- | --- | --- |
+| Mega Man | 1987 | Manami Matsumae |
+| Mega Man 2 | 1988 | Takashi Tateishi |
+| Mega Man 3 | 1990 | Yasuaki Fujita, Harumi Fujita |
+| Mega Man 4 | 1991 | Minae Fujii |
+| Mega Man 5 | 1992 | Mari Yamaguchi |
+| Mega Man 6 | 1993 | Yuko Takehara |
+
+Tateishi's accounts of composing Mega Man 2 describe imagining guitar parts and trying to convey a band's groove through game music. Mezzoforte and YMO are reported influences; Matsumae's accounts similarly point toward pop, percussion and anime melody. The director's preference for cooler rather than cute music also helped shape the franchise. These are leads from earlier composers' accounts, not proof of Yamaguchi's own listening habits. [Explore Tateishi interviews](https://www.google.com/search?q=Takashi+Tateishi+Mega+Man+2+interview+Mezzoforte) · [Explore Matsumae interviews](https://www.google.com/search?q=Manami+Matsumae+Mega+Man+interview+Mezzoforte)
+
+The process can be understood as influences → composition → creative selection → technical adaptation → a recognizable franchise identity. By 1992, Yamaguchi had inherited five years of that evolving language.
+
+### Yamaguchi across musical worlds
+
+| Year | Game | Musical character |
+| --- | --- | --- |
+| 1991 | U.N. Squadron (SNES) | Heroic, military, energetic |
+| 1991 | Super Ghouls ’n Ghosts | Gothic, dramatic, theatrical |
+| 1992 | Mega Man 5 | Futuristic, melodic, adventurous |
+| 1993 | Breath of Fire (contributor) | Fantasy, emotional, orchestral |
+| 2010 | Mega Man 10 – Sheep Man | Electronic, playful, melodic |
+
+Her credits demonstrate adaptability rather than a single genre specialization. What remains unknown is whether she approached the opening from piano, an imagined ensemble, the sound driver, or some mixture of these. I don't want to mistake a plausible musical ancestry for her personal testimony.
+
+## The road to Mega Man 5
+
+Rather than listening only to music that resembles the game, listen to the evolution in order. Mark each recording as you go; progress is stored locally in your browser. The links open YouTube searches so you can choose an available recording.
+
+<RoadToMegaMan />
+
+## What genre actually became Mega Man?
+
+My shorthand is **American jazz-rock fusion → Japanese melodic pop fusion → Japanese instrumental electronic game music → Mega Man**, with technopop, progressive rock and anime contributing alongside it. “Melodic Japanese chiptune fusion” is a descriptive phrase, not a recognized historical genre.
+
+| Genre | Contribution |
+| --- | --- |
+| Japanese jazz fusion | Harmonic sophistication and instrumental melody |
+| City pop | Bittersweet popular harmony |
+| Technopop | Synthetic textures and electronic rhythms |
+| Progressive rock | Structural variation and complexity |
+| Anime music | Heroic, memorable themes |
+| Chiptune | The sonic medium |
+| Synthwave | Later retro-futuristic aesthetic overlap |
+
+For further research: [ジャパニーズ・フュージョン (Japanese fusion)](https://www.youtube.com/results?search_query=ジャパニーズ・フュージョン), [80年代フュージョン (1980s fusion)](https://www.youtube.com/results?search_query=80年代フュージョン), [テクノポップ (technopop)](https://www.youtube.com/results?search_query=テクノポップ), [ファミコン音楽 (Famicom music)](https://www.youtube.com/results?search_query=ファミコン音楽), and [ゲーム音楽のルーツ (game music roots)](https://www.youtube.com/results?search_query=ゲーム音楽のルーツ).
+
+### Where the sound went next
+
+<AlbumListening entries={[
+ ['1992','Thunder Force IV','Metal Squad','Game soundtrack','Melodic vocabulary crosses into progressive metal and FM synthesis.'],
+ ['1993','Mega Man X','Spark Mandrill','Game soundtrack','A richer rock-oriented evolution; also try Storm Eagle.'],
+ ['1995','Jesper Kyd','The Adventures of Batman and Robin','Genesis soundtrack','A darker techno-oriented approach to constrained hardware.'],
+ ['2013','Anamanaguchi','Endless Fantasy','Endless Fantasy','Modern chiptune and rock with euphoric melody.'],
+ ['','Fearofdark','Motorway','Motorway','Jazz-inflected chiptune with inventive bass lines.']
+]} />
+
+Mega Man 5 wasn't attempting to evoke nostalgia or reconstruct a lost vision of the future. It was a contemporary vision of the future, expressed in contemporary technology. The constraints distilled the musical structure, and that structure still holds up without the original instrumentation.
 
 ## The tune leaves the room
 
