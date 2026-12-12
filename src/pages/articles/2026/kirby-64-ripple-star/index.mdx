@@ -1,0 +1,232 @@
+import { ArticleLayout } from '@/components/ArticleLayout'
+import { ListeningGuide, ListeningVideo } from '@/components/blog/ListeningGuide'
+import { getArticlesProps } from '@/lib/getArticlesProps'
+
+export const getStaticProps = async () => await getArticlesProps()
+
+export const meta = {
+  author: 'Paul Gradie',
+  date: '2026-12-12',
+  title: 'How One Bar of Kirby 64 Became a Musical Family Tree',
+  description: 'A listening history of Ripple Star: Stage Select, the tiny Nintendo 64 menu loop HAL kept reinventing, with playable comparisons and a story about passing game music on.',
+  series: 'Game Music Lineage Analyses',
+  seriesPart: 1,
+}
+
+export default (props) => <ArticleLayout meta={meta} {...props} />
+
+I was around fourteen when *Kirby 64: The Crystal Shards* came out. At forty, I found myself trying to remember the name of an astonishing bit of music from its last regular world. I could remember the sound much better than the screen it belonged to. There was a flute-like phrase that seemed to dart out in front of everything, percussion already in motion, and this odd combination of menace and delight. The whole thing sounded like it was in a hurry. I wanted to stay on the menu and hear it again.
+
+I've been introducing my five-year-old son, Lucas, to music from the games I grew up with. The other day I was thinking about what a pleasure it is to hear him bop around the house singing Mari Yamaguchi's *Mega Man 5* tunes. He has no memories attached to a 1992 Capcom game. He just hears something worth singing. I wanted to go back to *Kirby 64* with that thought in mind. What survives when the screen, the console, or even the original sound of the instruments disappears?
+
+The track is **“Ripple Star: Stage Select,”** often called **“Ripple Star Map.”** It plays while you choose a stage on Ripple Star, and it's entry **034** in the game's Sound Check. It's a very small piece of music with an unusually well-documented afterlife. Start with the original and see how long it takes for the phrase to stick. [Sound Check track list](https://wikirby.com/wiki/Jukebox/Kirby_64:_The_Crystal_Shards)
+
+<ListeningGuide title="The original Nintendo 64 cue" tracks={[
+  {
+    label: '2000 · Ripple Star: Stage Select',
+    src: 'https://cdn.wikirby.com/3/37/K64_Ripple_Star_Stage_Select.oga',
+    href: 'https://wikirby.com/wiki/File:K64_Ripple_Star_Stage_Select.oga',
+    prompt: 'Follow the high, flute-like line on the first pass. On the next pass, listen below it for the bass and the busy percussion.',
+  },
+]} />
+
+## Finding the right star
+
+Nintendo's manual distinguishes two screens. First you choose a planet on the world map. Then you move a crayon around that planet's stage-select screen. The music I remembered plays on that second screen, on the sixth world. Ripple Star is the last regular planet, where you fight Miracle Matter. Collecting all the crystal shards reveals the hidden Dark Star sequence and the true final boss, 0². “Final star level select” gets you to the right part of the game, where several very different pieces can turn up in a search. [Nintendo's original manual](https://www.nintendo.com/eu/media/downloads/games_8/emanuals/nintendo_8/Manual_Nintendo64_Kirby64TheCrystalShards_EN.pdf) · [Ripple Star and its stages](https://wikirby.com/wiki/Ripple_Star) · [Dark Star](https://wikirby.com/wiki/Dark_Star)
+
+<figure>
+  <img src="/images/articles/ripple-star/stage-select.webp" alt="The Ripple Star stage-select screen, with a crayon cursor and framed stage thumbnails against a colorful starry background" width="300" height="220" className="rounded-xl" />
+  <figcaption>The screen the music was written for. Game screenshot © HAL Laboratory / Nintendo, via <a href="https://wikirby.com/wiki/File:Ripple_Star_K64_stage_selection.png">WiKirby</a>.</figcaption>
+</figure>
+
+| What you're doing | What to look for |
+| --- | --- |
+| Choosing a planet | “World Map” |
+| Choosing a stage on world six | “Ripple Star: Stage Select,” the cue in this essay |
+| Playing Ripple Star's third stage | “Ripple Star,” listed on the original CD and often called “Ripple Star Castle” |
+| Fighting world six's boss | “Miracle Matter” |
+| Entering the hidden finale | “Dark Star,” followed by the separate “0² Battle” cue |
+
+If you want the distinction to become obvious in about a minute, play the map, then jump to the castle. Follow it with 0². The map meets you at the speed of a decision. The castle has time to develop while you move through a space. The boss piece has to bear the weight of the finale. I can see why all three stick in people's memories under the same heading of “that music near the end.” [Soundtrack chapters](https://www.youtube.com/watch?v=PUsk4Ug631o) · [Ripple Star stage theme](https://wikirby.com/wiki/Ripple_Star_(theme))
+
+<ListeningVideo videoId="PUsk4Ug631o" title="the Ripple Star map cue with gameplay" start={3374} end={3432} caption="GEM Gaming’s fan remaster, cued to the map at 56:14. The short excerpt above is from the game itself." />
+
+[Castle at 1:00:03](https://www.youtube.com/watch?v=PUsk4Ug631o&t=3603s) · [Miracle Matter at 1:03:30](https://www.youtube.com/watch?v=PUsk4Ug631o&t=3810s) · [Dark Star at 1:08:09](https://www.youtube.com/watch?v=PUsk4Ug631o&t=4089s) · [0² at 1:09:49](https://www.youtube.com/watch?v=PUsk4Ug631o&t=4189s)
+
+## Who actually wrote it?
+
+*Kirby 64*'s two soundtrack composers are **Jun Ishikawa and Hirokazu Ando**. I couldn't verify which of them wrote the original map cue. The 2000 Japanese commercial CD, Teichiku's TECD-27457, has a piece titled “Ripple Star” credited to Ishikawa. That's the longer stage-three piece. The stage-select cue was among the cues left off the album. A search for the album title can give you a confident-looking answer about a different piece of music.
+
+The arrangement credits give us firmer ground. Ishikawa arranged the *Triple Deluxe* Arena version and *Planet Robobot*'s “Well-fed Victory.” Ando arranged *Triple Deluxe*'s “A Well-Earned Rest” and the *Star Allies* medley that uses the tune. It's unusual and rather nice to have both original soundtrack composers leave such different, traceable fingerprints on the same little theme. Their later involvement establishes that they both worked with the material. The individual credit for the 2000 cue remains open. [Original CD track list and credits](https://www.squareenixmusic.com/albums/k/kirby64.shtml) · [Cues omitted from the album](https://wikirby.com/wiki/Kirby_64_Original_Soundtrack) · [Arrangement credits](https://wikirby.com/wiki/Ripple_Star:_Stage_Select)
+
+## What I hear in the loop
+
+The easiest thing to catch is the top line. The original has these stacked flute-like sounds with a sharp attack. I hear the phrase almost as a little call that insists on being repeated. Listen another time and the rhythm starts to feel like the lead instrument. The lower notes and percussion keep tugging at the phrase while it stays recognizable. That pairing is what I kept hearing as “uniquely Kirby.” It has the immediacy of a playground tune and the rhythmic interest of something you want to take apart.
+
+A [community transcription on Hooktheory](https://www.hooktheory.com/theorytab/view/nintendo/ripple-star-map---kirby-64) hears it in **A minor**, at **148 BPM**, in **4/4**, with the melody ranging about an octave, from **A4 to A5** in that reading. At 148, a four-beat bar lasts about 1.62 seconds. A player moving through the menu can hear the hook almost immediately. Someone who stays gets to hear the changing support underneath. WiKirby describes a one-bar melodic idea in the simplest versions. That describes the size of the musical thought. The recording and its fuller harmonic cycle take longer to come around. [Composition and instrumentation notes](https://wikirby.com/wiki/Ripple_Star:_Stage_Select)
+
+<figure className="not-prose my-8 text-left">
+  <ol className="grid gap-2 text-sm sm:grid-cols-2 lg:grid-cols-4" aria-label="Four ways to listen to the same loop">
+    <li className="surface-card rounded-xl p-4"><strong className="text-ink">Catch the hook</strong><p className="mt-1 text-muted">Focus on the high flute-like phrase.</p></li>
+    <li className="surface-card rounded-xl p-4"><strong className="text-ink">Find the pulse</strong><p className="mt-1 text-muted">Count four steady beats under the accents.</p></li>
+    <li className="surface-card rounded-xl p-4"><strong className="text-ink">Follow the bass</strong><p className="mt-1 text-muted">Hear the floor shift under familiar notes.</p></li>
+    <li className="surface-card rounded-xl p-4"><strong className="text-ink">Hear it return</strong><p className="mt-1 text-muted">Listen for the hook to come around again.</p></li>
+  </ol>
+  <figcaption className="mt-3 text-sm text-muted">Four passes through the same cue, from the foreground down to the accompaniment and back to the loop.</figcaption>
+</figure>
+
+Why does it feel so buoyant in a minor key? I think the answer is partly that the pulse and the harmony are doing different jobs. The percussion supplies the bounce and the upper sound has a light, almost shrill color. The minor center supplies the unease. The transcription also hears inversions, sevenths, suspensions, borrowed harmony, and active bass motion. An inversion, for instance, lets the bass move to another note of a chord while some of the upper notes stay put. A suspension can keep a note sounding into a harmony where it briefly rubs. Those are ways to make a repeated melodic shape feel like it's doing something new.
+
+I'll take that over trying to assign it an imposing genre. I hear something like a tiny chase played on toy winds, with a harmonically restless accompaniment. The jazzy feeling is a useful listening description. A claim that someone at HAL was borrowing from a specific jazz or fusion record would need a different kind of evidence. The community transcription is interactive if you want to see the harmony and melody together. [Open the playable TheoryTab](https://www.hooktheory.com/theorytab/view/nintendo/ripple-star-map---kirby-64)
+
+## How HAL got to that sound
+
+When I was listening to *Mega Man 5*, I wanted a genealogy. If blues helped become rock and roll, what had to happen before the sound of a Mari Yamaguchi introduction was possible? There are compelling comparisons with Japanese melodic fusion and electronic pop. With “Ripple Star,” the most concrete history I found runs through HAL itself. You can follow a recognizable melody across games for more than two decades, and you can go back to the people who laid the groundwork for the sound.
+
+In Nintendo's *Iwata Asks* interview for *Kirby's Epic Yarn*, Ishikawa traces the musical identity to his work on the first *Kirby's Dream Land* and Ando's work on the next game, *Kirby's Adventure*. Sound designer Tadashi Ikegami describes a broad freedom in what Kirby music can be. Ishikawa talks about using rock, orchestral arrangements, live performance, and humor to surprise players. The conversation is about their larger practice at HAL. It gives us a rare first-hand account of the tradition from which the 2000 score emerged. [Nintendo's interview with Ishikawa, Ando, and Ikegami](https://www.nintendo.com/en-gb/Iwata-Asks/Iwata-Asks-Kirby-s-Epic-Yarn/Iwata-Asks-Kirby-s-Epic-Yarn/5-Surprising-and-Humorous-Sound/5-Surprising-and-Humorous-Sound-207153.html)
+
+| Period | A way into the sound | What I listen for |
+| --- | --- | --- |
+| 1992 · Game Boy | [“Green Greens,” Kirby's Dream Land](https://wikirby.com/wiki/Green_Greens_(theme)) | How quickly Ishikawa gets a tune into your ear with a small set of sounds. |
+| 1993 · NES | [“Vegetable Valley,” Kirby's Adventure](https://wikirby.com/wiki/Vegetable_Valley_(theme)) | Ando's bright phrasing and the space a contrasting bass line can open beneath it. |
+| 1996–97 · Super NES | [Kirby Super Star](https://wikirby.com/wiki/Kirby_Super_Star) and [Kirby's Dream Land 3](https://wikirby.com/wiki/Kirby%27s_Dream_Land_3) | The breadth of the scores, from “Gourmet Race” momentum to the contrasting textures and moods of Dream Land 3. |
+| 2000 · Nintendo 64 | [“Ripple Star: Stage Select”](https://wikirby.com/wiki/Ripple_Star:_Stage_Select) | The fast, hummable phrase is still there, now surrounded by distinct layers of wind-like sounds and percussion. |
+
+<ListeningGuide title="Before the Nintendo 64" tracks={[
+  {
+    label: '1992 · Green Greens · Kirby’s Dream Land',
+    src: 'https://cdn.wikirby.com/8/89/KDL_Green_Greens.oga',
+    href: 'https://wikirby.com/wiki/File:KDL_Green_Greens.oga',
+    prompt: 'The tune states itself quickly over the bass. Listen for that economy again when you go back to the Ripple Star map.',
+  },
+  {
+    label: '1993 · Vegetable Valley · Kirby’s Adventure',
+    src: 'https://cdn.wikirby.com/7/7d/KA_Vegetable_Valley.mp3',
+    href: 'https://wikirby.com/wiki/File:KA_Vegetable_Valley.mp3',
+    prompt: 'Listen to the lead and bass as separate lines. This is a comparison of compositional habits across scores.',
+  },
+]} />
+
+The machines changed as well. The Game Boy and NES are a good way to hear what happens when a sound team has to give each line a lot of responsibility. The Super NES and Nintendo 64 opened up different sample-based palettes. Nintendo's N64 programming manual describes tools for wavetable synthesis, sampled sound, and sequence playback. Those tools help explain the kind of contrast you can hear between the flute-like layers and the percussion. The audible result tells us more readily how the parts behave than which patch, sample, or workflow the composer used. [Nintendo 64 programming manual, audio library](https://ultra64.ca/files/documentation/nintendo/Nintendo_64_Programming_Manual_NU6-06-0030-001G_HQ.pdf#page=371)
+
+<figure>
+  <img src="/images/articles/ripple-star/nintendo-64.webp" alt="A gray Nintendo 64 console and its three-pronged controller" width="960" height="517" loading="lazy" className="rounded-xl bg-white p-3" />
+  <figcaption>The Nintendo 64 and its controller. Public-domain photograph by Evan-Amos, via <a href="https://commons.wikimedia.org/wiki/File:N64-Console-Set.png">Wikimedia Commons</a>.</figcaption>
+</figure>
+
+My favorite bit of context is that the track's size follows the job. A boss can hold you for minutes. Stage select might hold you for seconds. A compact musical idea lets a menu have a personality even when you're quick on the controller. It also creates something easy for the next composer to pick up and move to a very different place.
+
+## The melody goes places
+
+Eight years later, *Kirby Super Star Ultra* used the theme as **“Helper's Rest.”** It plays in Helper to Hero's rest area and on the Game Over screen in Revenge of the King. The pace relaxes, and you can hear the shape exposed without the original's rush. The new setting makes it feel like the tune is taking a breath with you. This is the branch of the family that most surprised me, because it takes a cue whose main quality seemed to be velocity and makes it feel at home in a quiet room.
+
+In **Kirby's Epic Yarn**, the melody returns to a stage-select screen, this time for Dream Land. There's glockenspiel over piano, and the softer major-key treatment gives the phrase a different weight. I hear a real kinship with “Helper's Rest.” In the *Iwata Asks* interview, Ishikawa talks about familiar Kirby music helping a player feel at home after the game has established its new yarn sound. That idea fits this reuse beautifully. For the player who recognizes it, home is a half-remembered tune from a menu two consoles ago.
+
+Then **Kirby: Triple Deluxe** makes two distinct versions of a rest theme. Ishikawa's Arena arrangement starts with wind chimes and gives the line to flute and harp, with the tempo bending at its edges. Ando's True Arena arrangement, **“A Well-Earned Rest,”** is a more expansive treatment with two variations. Only the second is repeated on subsequent loops. Compare the patience of its opening with the 2000 cue's insistence on introducing itself. I love that both versions are suited to exactly how long the player might want to stay. [Game-by-game arrangement history](https://wikirby.com/wiki/Ripple_Star:_Stage_Select)
+
+<ListeningGuide title="From stage select to a place to rest" tracks={[
+  {
+    label: '2000 · Ripple Star: Stage Select',
+    src: 'https://cdn.wikirby.com/3/37/K64_Ripple_Star_Stage_Select.oga',
+    href: 'https://wikirby.com/wiki/File:K64_Ripple_Star_Stage_Select.oga',
+    prompt: 'Get the quick outline of the phrase into your ear. Then pick the DS arrangement and try humming through the change of pace.',
+  },
+  {
+    label: '2008 · Helper’s Rest · Super Star Ultra',
+    src: 'https://cdn.wikirby.com/c/c7/KSSU_Helper%27s_Rest.oga',
+    href: 'https://wikirby.com/wiki/File:KSSU_Helper%27s_Rest.oga',
+    prompt: 'Follow the outline at the slower pace. Listen for the space now left around the tune.',
+  },
+  {
+    label: '2010 · Dream Land · Epic Yarn',
+    src: 'https://cdn.wikirby.com/2/2a/KEY_Dream_Land.oga',
+    href: 'https://wikirby.com/wiki/File:KEY_Dream_Land.oga',
+    prompt: 'Listen to where the glockenspiel lands against the piano. The same shape now feels like a familiar place.',
+  },
+  {
+    label: '2014 · The Arena · Triple Deluxe',
+    src: 'https://cdn.wikirby.com/3/31/KTD_Ripple_Star_Stage_Select.oga',
+    href: 'https://wikirby.com/wiki/File:KTD_Ripple_Star_Stage_Select.oga',
+    prompt: 'Listen for Ishikawa’s wind chimes, flute, harp, and the way the phrase eases into motion.',
+  },
+  {
+    label: '2014 · A Well-Earned Rest · Triple Deluxe',
+    src: 'https://cdn.wikirby.com/4/41/KTD_A_Well-Earned_Rest.mp3',
+    href: 'https://wikirby.com/wiki/File:KTD_A_Well-Earned_Rest.mp3',
+    prompt: 'Hear how Ando gives the tune room to unfold. The series history links to details on the arrangement’s two variations.',
+  },
+]} />
+
+The calmer version travelled on its own as well. *Kirby's Dream Collection* brought “Helper's Rest” back for the New Challenge Stages file select and used the *Epic Yarn* version in its history mode. After clearing the challenge mode, the original N64 cue can very occasionally take the file-select slot. *Extra Epic Yarn* carried over the Dream Land arrangement. Games about Kirby's own history were now using a menu cue as part of that history. [Reuse in Dream Collection and Extra Epic Yarn](https://wikirby.com/wiki/Ripple_Star:_Stage_Select)
+
+<figure className="not-prose my-8 text-left">
+  <div className="surface-card rounded-2xl p-5 sm:p-6">
+    <div className="border-b border-[color:var(--line)] pb-4">
+      <strong className="font-display text-xl text-ink">2000 · Ripple Star: Stage Select</strong>
+      <p className="mt-1 text-sm text-muted">A short loop for choosing a stage.</p>
+    </div>
+    <ul className="mt-4 grid gap-4 sm:grid-cols-3">
+      <li className="border-l-2 border-[color:var(--brand-a)] pl-3"><strong className="text-ink">Rest and return</strong><p className="mt-1 text-sm text-muted">Helper’s Rest, Dream Land, and the two Triple Deluxe arrangements.</p></li>
+      <li className="border-l-2 border-[color:var(--brand-a)] pl-3"><strong className="text-ink">Back in motion</strong><p className="mt-1 text-sm text-muted">Well-fed Victory, Star Allies, and Training with Rivals.</p></li>
+      <li className="border-l-2 border-[color:var(--brand-a)] pl-3"><strong className="text-ink">Beyond the game</strong><p className="mt-1 text-sm text-muted">Acoustic, anniversary orchestra, and memorial arrangements.</p></li>
+    </ul>
+  </div>
+  <figcaption className="mt-3 text-sm text-muted">The branches group documented reuses by musical role. Individual games draw on more than one branch.</figcaption>
+</figure>
+
+There is a second line of descendants that keeps, or restores, the energy. In **Planet Robobot**, Ishikawa's **“Well-fed Victory”** brings the punch back for the True Arena results screen, with a new digital palette and something closer to the 2000 cue's job of making a few seconds count. In **Star Allies**, Ando folds it into **“The Girls Who Fought the Darkness”** alongside “Miracle Matter” and “0² Battle.” The menu music gets to share a fight with two cues it once waited outside of.
+
+**Kirby Fighters 2** makes an even stranger combination. **“Training with Rivals”** mixes the N64 training tune, “Green Greens,” and “Ripple Star: Stage Select” in the training mode and online waiting rooms. You can hear it with orchestral colors in Yuki Shimooka's arrangement or in a chiptune version. *Kirby's Dream Buffet* later carried the medley across as an unlock. The early history and the later reuse are audible in the same piece. [Fighters 2 and Dream Buffet arrangement notes](https://wikirby.com/wiki/Ripple_Star:_Stage_Select#Kirby_Fighters_2)
+
+## Out of the console and into the concert hall
+
+HAL's 25th-anniversary concert included a *Kirby's Dream Land 3 / Kirby 64* medley, arranged by Shogo Sakai and performed by the Tokyo Philharmonic Orchestra under Taizo Takemoto. Listen for the tiny stage-select tune inside that much larger sound. There's also a Megumi Ohara treatment in the anniversary *Kirby Memorial Arrangements* track “Epic Yarn,” and an acoustic *Super Star Ultra* medley arranged by Tadashi Ikegami, performed by HAL staff, that uses “Helper's Rest” as a bookend. A menu cue wound up with an acoustic performance and a place in an orchestral program. I find that almost as delightful as the music. [HAL Laboratory's concert release and track list](https://www.hallab.co.jp/eng/works/detail/003203/) · [Acoustic and memorial arrangement credits](https://wikirby.com/wiki/Ripple_Star:_Stage_Select#Other_arrangements)
+
+<ListeningGuide title="The tune in results screens, fights, and orchestral arrangements" tracks={[
+  {
+    label: '2016 · Well-fed Victory · Planet Robobot',
+    src: 'https://cdn.wikirby.com/e/e5/KPR_Well-Fed_Victory.oga',
+    href: 'https://wikirby.com/wiki/File:KPR_Well-Fed_Victory.oga',
+    prompt: 'Compare this with the Nintendo 64 cue for the high-energy branch of the tune.',
+  },
+  {
+    label: '2017 · Kirby 25th Anniversary Orchestra Concert',
+    src: 'https://cdn.wikirby.com/5/5f/K25AOC_K3%2664_Medley_Ripple_Star_Stage_Select.oga',
+    href: 'https://wikirby.com/wiki/File:K25AOC_K3%2664_Medley_Ripple_Star_Stage_Select.oga',
+    prompt: 'Catch the stage-select phrase in the Dream Land 3 / Kirby 64 medley.',
+  },
+  {
+    label: '2018 · The Girls Who Fought the Darkness · Star Allies',
+    src: 'https://cdn.wikirby.com/2/26/KSA_The_Girls_Who_Fought_the_Darkness_Ripple_Star_Stage_Select.oga',
+    href: 'https://wikirby.com/wiki/File:KSA_The_Girls_Who_Fought_the_Darkness_Ripple_Star_Stage_Select.oga',
+    prompt: 'Notice what happens to the menu tune when it becomes part of a dramatic boss arrangement.',
+  },
+  {
+    label: '2020 · Training with Rivals · Orchestral',
+    src: 'https://cdn.wikirby.com/8/8b/KF2_Training_with_Rivals_Ripple_Star_Stage_Select.mp3',
+    href: 'https://wikirby.com/wiki/File:KF2_Training_with_Rivals_Ripple_Star_Stage_Select.mp3',
+    prompt: 'Compare this excerpt with the corresponding chiptune treatment.',
+  },
+  {
+    label: '2020 · Training with Rivals · Chiptune',
+    src: 'https://cdn.wikirby.com/3/3d/KF2_Training_with_Rivals_%28Chiptune%29_Ripple_Star_Stage_Select.mp3',
+    href: 'https://wikirby.com/wiki/File:KF2_Training_with_Rivals_(Chiptune)_Ripple_Star_Stage_Select.mp3',
+    prompt: 'Listen for the same shape and the different way the notes occupy the space around it.',
+  },
+]} />
+
+<ListeningVideo videoId="Ee3aKUX08-Q" title="the arrangement comparison" start={4} caption="foreverkirby’s fan comparison. It starts with Kirby 64, then moves through the DS, Wii, 3DS, Switch, and concert versions." />
+
+[Helper's Rest at 1:00](https://www.youtube.com/watch?v=Ee3aKUX08-Q&t=60s) · [Epic Yarn at 2:43](https://www.youtube.com/watch?v=Ee3aKUX08-Q&t=163s) · [The True Arena at 4:28](https://www.youtube.com/watch?v=Ee3aKUX08-Q&t=268s) · [The concert at 7:35](https://www.youtube.com/watch?v=Ee3aKUX08-Q&t=455s) · [nnm's fan arrangement at 13:39](https://www.youtube.com/watch?v=PAT2-00MOqs&t=819s) · [An alternate fan restoration](https://www.youtube.com/watch?v=xUxF8gtwapY)
+
+## Hearing it go around again
+
+When Lucas sings a *Mega Man 5* tune around the house, I get to hear something I've lived with for decades become new to somebody else. I can give him the story of the game and the sound of the old hardware if he's interested. He already has the part I cared enough to pass on. He can sing it.
+
+<ListeningVideo videoId="We6Ffon4dA0" title="Mari Yamaguchi’s Mega Man 5 opening" start={567} end={602} caption="A Capcom comparison, and the soundtrack Lucas and I have been sharing. This fan compilation is cued to the opening." />
+
+“Ripple Star” gives me a way to hear that sort of handoff in the music itself. A composer makes a little piece for a kid with a controller. Another musician takes it into a rest area. Someone plays it with a glockenspiel, or slips it into a fight, or gives it to an orchestra. At each stop there are people hearing the phrase for the first time. Their version of the tune can start anywhere along that chain.
+
+I went looking for the name of a song I remembered from a menu. Now I can play one version to anyone who wants to hear what fourteen-year-old me heard, and another to hear what the tune became while I was busy growing up. Try humming the N64 phrase over the *Epic Yarn* version. Listen to how much of it you already know.
+
+<small>Game music excerpts are credited to HAL Laboratory and Nintendo and streamed from WiKirby. The Capcom comparison is credited to Mari Yamaguchi. [Mega Man 5 Sound Collection credits](https://steamdb.info/app/1484380/)</small>

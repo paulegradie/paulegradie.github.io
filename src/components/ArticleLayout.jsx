@@ -6,6 +6,7 @@ import { floor, round } from 'lodash'
 
 import { Container } from '@/components/Container'
 import { Prose } from '@/components/Prose'
+import { getArticleSeriesSlug, orderSeriesArticles } from '@/lib/articleSeries'
 import { formatDate } from '@/lib/formatDate'
 import { findPreviousAndNext } from '@/lib/findPreviousAndNext'
 
@@ -44,15 +45,7 @@ export function ArticleLayout({ children, meta, previousPathname: _previousPathn
   const { previousArticle, nextArticle } = findPreviousAndNext(articles, meta.date)
   const currentArticle = articles.find((article) => article.title === meta.title && article.date === meta.date)
   const seriesArticles = meta.series
-    ? articles
-        .filter((article) => article.series === meta.series)
-        .sort((a, b) => {
-          const partA = Number.isFinite(a.seriesPart) ? a.seriesPart : Number.MAX_SAFE_INTEGER
-          const partB = Number.isFinite(b.seriesPart) ? b.seriesPart : Number.MAX_SAFE_INTEGER
-
-          if (partA !== partB) return partA - partB
-          return new Date(a.date) - new Date(b.date)
-        })
+    ? orderSeriesArticles(articles.filter((article) => article.series === meta.series))
     : []
   const hasSeriesLinks = seriesArticles.length > 1
 
@@ -120,12 +113,15 @@ export function ArticleLayout({ children, meta, previousPathname: _previousPathn
                   {meta.title}
                 </h1>
                 {meta.series && (
-                  <div className="accent-pill mt-4 text-sm font-semibold">
+                  <Link
+                    href={`/articles/series/${getArticleSeriesSlug(meta.series)}`}
+                    className="accent-pill mt-4 self-start text-sm font-semibold hover:underline"
+                  >
                     <span>{meta.series}</span>
                     {Number.isFinite(meta.seriesPart) && (
                       <span className="opacity-75 dark:text-cyan-200/80">Part {meta.seriesPart}</span>
                     )}
-                  </div>
+                  </Link>
                 )}
                 <div className="mt-3 text-sm text-muted dark:text-slate-400">~{readTime} minute read</div>
               </header>
