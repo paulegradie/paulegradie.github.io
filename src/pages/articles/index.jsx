@@ -3,10 +3,12 @@ import Link from 'next/link'
 
 import { Card } from '@/components/Card'
 import { SimpleLayout } from '@/components/SimpleLayout'
+import { groupArticleSeries } from '@/lib/articleSeries'
 import { formatDate } from '@/lib/formatDate'
 import { getAllArticles } from '@/lib/getAllArticles'
 
 export default function ArticlesIndex({ articles }) {
+  const series = groupArticleSeries(articles)
   const featuredArticles = [
     {
       slug: 'we-need-to-start-talking-to-aI-like-it-thinks',
@@ -32,13 +34,13 @@ export default function ArticlesIndex({ articles }) {
         <title>Articles - Paul Gradie</title>
         <meta
           name="description"
-          content="Writing on software, AI-enabled engineering, product systems, and technical leadership."
+          content="Writing on software, AI, and the history of video game music."
         />
       </Head>
       <SimpleLayout
-        title="My writing on software, AI, and product systems"
+        title="Articles"
         subtitle=""
-        intro="Thoughts on building systems, engineering teams, AI-native workflows, and durable product practice."
+        intro="Essays on software, AI, and how we build things, plus a listening series about the history of video game music."
       >
         <div className="space-y-8">
           <section className="glass-panel rounded-3xl p-6">
@@ -57,6 +59,29 @@ export default function ArticlesIndex({ articles }) {
               ))}
             </ul>
           </section>
+          {series.length > 0 && (
+            <section id="series" className="glass-panel scroll-mt-24 rounded-3xl p-6">
+              <h2 className="font-display text-2xl text-ink">Article series</h2>
+              <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+                {series.map((group) => (
+                  <li key={group.slug}>
+                    <Link
+                      href={`/articles/series/${group.slug}`}
+                      className="surface-card block h-full rounded-2xl p-4"
+                    >
+                      <span className="theme-link font-semibold">{group.title}</span>
+                      <span className="mt-1 block text-sm text-muted">
+                        {group.articles.length} {group.articles.length === 1 ? 'article' : 'articles'}
+                      </span>
+                      {group.description && (
+                        <p className="mt-2 text-sm leading-relaxed text-muted">{group.description}</p>
+                      )}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
           <div className="md:border-l md:border-[color:var(--line)] md:pl-8 md:dark:border-slate-600/70">
             <div className="flex max-w-3xl flex-col space-y-14">
               {groupByYear(articles).map((group, i) => {
