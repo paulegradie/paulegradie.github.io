@@ -30,22 +30,32 @@ export function ListeningGuide({ title, tracks }) {
   )
 }
 
+export function youtubeWatchUrl({ videoId, start = 0 }) {
+  return `https://www.youtube.com/watch?v=${videoId}&t=${start}s`
+}
+
+export function YouTubePlayer({ videoId, title, start = 0, end }) {
+  const embedUrl = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&start=${start}${end ? `&end=${end}` : ''}`
+
+  return (
+    <iframe
+      title={title}
+      src={embedUrl}
+      className="aspect-video w-full rounded-xl bg-slate-950"
+      allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+      referrerPolicy="strict-origin-when-cross-origin"
+      allowFullScreen
+    />
+  )
+}
+
 export function ListeningVideo({ videoId, title, start = 0, end, caption }) {
   const [playing, setPlaying] = useState(false)
-  const watchUrl = `https://www.youtube.com/watch?v=${videoId}&t=${start}s`
-  const embedUrl = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&start=${start}${end ? `&end=${end}` : ''}`
 
   return (
     <figure className="my-8">
       {playing ? (
-        <iframe
-          title={title}
-          src={embedUrl}
-          className="aspect-video w-full rounded-xl bg-slate-950"
-          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-          referrerPolicy="strict-origin-when-cross-origin"
-          allowFullScreen
-        />
+        <YouTubePlayer videoId={videoId} title={title} start={start} end={end} />
       ) : (
         <button
           type="button"
@@ -57,7 +67,7 @@ export function ListeningVideo({ videoId, title, start = 0, end, caption }) {
       )}
       <figcaption>
         {caption}{' '}
-        <a href={watchUrl}>Watch on YouTube</a>.
+        <a href={youtubeWatchUrl({ videoId, start })}>Watch on YouTube</a>.
       </figcaption>
     </figure>
   )
