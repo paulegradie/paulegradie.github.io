@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react'
 
+import styles from './GameMusicFeature.module.css'
+
 const search = (artist, song) => 'https://www.youtube.com/results?search_query=' + encodeURIComponent(artist + ' ' + song)
-const panel = 'not-prose surface-card my-8 rounded-2xl p-5 text-left sm:p-6'
-const colors = ['#638ac5','#57988a','#b49354','#927ab7']
+const panel = `not-prose surface-card ${styles.referenceList} my-8 rounded-xl p-5 text-left sm:p-6`
+const diagram = `not-prose ${styles.wide} ${styles.diagram}`
 const tracks = [
  ['1970','Miles Davis','Bitches Brew','Electric jazz revolution'],
  ['1973','Herbie Hancock','Chameleon','Funk and synthesis'],
@@ -28,26 +30,244 @@ export function RoadToMegaMan() {
  useEffect(()=>{if(ready)try{localStorage.setItem('mega-man-5-listening-v1',JSON.stringify(done))}catch{}},[done,ready])
  return <section className={panel} aria-label="The road to Mega Man 5">
  <div className="flex flex-wrap items-center justify-between gap-2"><h3 className="text-xl font-semibold text-ink">The road to Mega Man 5</h3><span aria-live="polite" className="text-sm text-muted">{done.length} of {tracks.length} listened</span></div>
- <progress className="my-3 h-2 w-full accent-teal-600" value={done.length} max={tracks.length}/>
+ <progress className="my-3 h-2 w-full" aria-label="Listening progress" value={done.length} max={tracks.length}/>
  <ol className="divide-y divide-[color:var(--line)]">{tracks.map(([year,artist,song,prompt],i)=><li key={i} className="flex items-center gap-3 py-3">
- <input type="checkbox" className="h-5 w-5 shrink-0 accent-teal-600" aria-label={'Mark '+song+' as listened'} checked={done.includes(i)} onChange={e=>{const checked=e.target.checked;setDone(old=>checked?[...old,i]:old.filter(n=>n!==i))}}/>
- <span className="text-xs tabular-nums text-muted">{year}</span><div className="min-w-0 flex-1"><strong className="block text-ink">{song}</strong><span className="block text-sm text-muted">{artist} · {prompt}</span></div><a className="theme-link shrink-0 text-sm" href={search(artist,song)} target="_blank" rel="noreferrer">Listen ↗</a></li>)}</ol>
+ <input type="checkbox" className="h-5 w-5 shrink-0 accent-[color:var(--feature-link)]" aria-label={'Mark '+song+' as listened'} checked={done.includes(i)} onChange={e=>{const checked=e.target.checked;setDone(old=>checked?[...old,i]:old.filter(n=>n!==i))}}/>
+ <span className={styles.referenceYear}>{year}</span><div className="min-w-0 flex-1"><strong className="block text-ink">{song}</strong><span className="block text-sm text-muted">{artist} · {prompt}</span></div><a className="theme-link shrink-0 text-sm" href={search(artist,song)} target="_blank" rel="noreferrer">Listen ↗</a></li>)}</ol>
  <button type="button" className="theme-link mt-3 text-sm" onClick={()=>setDone([])}>Reset progress</button>
  </section>
 }
-function Node({title,sub,color}){return <div className="rounded-xl border p-3 text-center" style={{borderColor:color,backgroundColor:color+'15'}}><strong className="block text-ink">{title}</strong><span className="block text-xs text-muted">{sub}</span></div>}
-function Arrow(){return <div aria-hidden="true" className="py-2 text-center text-xl text-muted">↓</div>}
-export function MusicLineage({deep=false}){return <figure className={panel}>
- {deep && <><Node title="Blues, gospel and African-American jazz" sub="Early 20th century onward" color={colors[2]}/><Arrow/><div className="grid grid-cols-3 gap-2">{['Bebop','Soul & funk','Rock'].map(t=><Node key={t} title={t} sub="1940s–70s" color={colors[2]}/>)}</div><Arrow/><Node title="Electric jazz and jazz-rock fusion" sub="Miles Davis · Chick Corea · Weather Report" color={colors[1]}/><Arrow/></>}
- <div className="grid gap-2 sm:grid-cols-3"><Node title="Jazz fusion" sub="1970s–80s" color={colors[1]}/><Node title="Electronic pop" sub="1970s–80s" color={colors[3]}/><Node title="Rock & anime" sub="1970s–80s" color={colors[2]}/></div><Arrow/>
- <Node title="Japanese fusion & sophisticated pop" sub="T-Square · Casiopea · YMO · City pop" color={colors[1]}/><Arrow/>
- <Node title="Capcom’s musical language" sub="Mega Man 1–4 (1987–1991)" color={colors[0]}/><Arrow/><Node title="Mega Man 5 (1992)" sub="Mari Yamaguchi" color={colors[0]}/><Arrow/><Node title="Later retro-electronic music" sub="Chiptune · Synthwave · Bitpop (overlapping aesthetics)" color={colors[3]}/>
- <figcaption className="mt-4 text-sm text-muted">Conceptual genealogy, not a proven chain of direct influences on Yamaguchi personally. Chiptune also existed before 1992.</figcaption></figure>}
-const chords=[['C major',[0,4,7],'Bright, stable'],['Cmaj7',[0,4,7,11],'Dreamy, bittersweet'],['Cmaj9',[0,4,7,11,14],'Expansive'],['Cm9',[0,3,7,10,14],'Melancholic']]
-export function HarmonyFigures(){return <>
- <figure className={panel}><div className="grid grid-cols-2 gap-3 sm:grid-cols-4">{['Am7','Fmaj7','G','Em7'].map((c,i)=><div key={c} className="text-center"><Node title={c} sub={['i7','VImaj7','VII','v7'][i]} color={colors[i]}/><p className="mt-2 text-sm text-muted">{['Longing','Warmth','Momentum','Reflection'][i]}</p></div>)}</div><div className="mt-2 text-center text-muted">↶ repeat</div><figcaption className="text-sm text-muted">Illustrative A minor loop, not a transcription; emotional labels are subjective.</figcaption></figure>
- <figure className={panel}>{chords.map(([name,notes,desc])=><div key={name} className="mb-5"><div className="mb-2 flex flex-wrap justify-between gap-2"><strong className="text-ink">{name}</strong><span className="text-sm text-muted">{desc}</span></div><svg viewBox="0 0 320 66" className="w-full" role="img" aria-label={name+' highlighted piano keys'}>{[0,2,4,5,7,9,11,12,14,16].map((n,i)=><rect key={n} x={i*32+1} y="1" width="30" height="64" rx="2" fill={notes.includes(n)?colors[0]:'#fafafa'} stroke="#888"/>)}{[[1,32],[3,64],[6,128],[8,160],[10,192],[13,256],[15,288]].map(([n,x])=><rect key={n} x={x-10} y="1" width="20" height="39" rx="2" fill={notes.includes(n)?colors[0]:'#222'} stroke="#555"/>)}</svg></div>)}<figcaption className="text-sm text-muted">Adding sevenths and ninths changes the harmonic color. The NES can imply these notes over time.</figcaption></figure>
- <figure className={panel}><div className="grid grid-cols-2 gap-3 sm:grid-cols-4">{[['Cmaj7','Major third','Warm'],['Am7','Perfect fifth','Wistful'],['Fmaj7','Major seventh','Dreamlike'],['Dm9','Major ninth','Unresolved']].map(([c,r,m],i)=><div key={c} className="text-center"><div className="mb-2 text-lg font-bold text-ink">E</div><Node title={c} sub={r} color={colors[i]}/><span className="text-sm text-muted">{m}</span></div>)}</div><figcaption className="mt-3 text-sm text-muted">The melody remains on E while the harmony changes its function.</figcaption></figure></>}
-const waves=[['Pulse 1','Lead melody','M0 26 V6 H15 V26 H30 V6 H45 V26 H60 V6 H75 V26 H90 V6 H105 V26 H120'],['Pulse 2','Harmony, counterpoint, echo','M0 26 V6 H7 V26 H30 V6 H37 V26 H60 V6 H67 V26 H90 V6 H97 V26 H120'],['Triangle','Bassline','M0 26 L15 6 L30 26 L45 6 L60 26 L75 6 L90 26 L105 6 L120 26'],['Noise','Percussion','M0 10 L5 29 L10 8 L15 17 L20 4 L25 28 L30 9 L35 25 L40 5 L45 29 L50 16 L55 3 L60 29 L65 9 L70 16 L75 23 L80 5 L85 27 L90 8 L95 25 L100 12 L105 29 L110 4 L115 25 L120 13'],['DMC','Sample playback','M0 27 H8 V17 H16 V5 H24 V10 H32 V21 H40 V28 H48 V20 H56 V8 H64 V12 H72 V22 H80 V26 H88 V16 H96 V22 H104 V28 H112 V18 H120']]
-export function NesWaveforms(){return <figure className={panel}><h3 className="text-xl font-semibold text-ink">Inside the NES sound engine</h3><p className="mb-4 text-sm text-muted">Ricoh 2A03 audio processing unit</p>{waves.map(([name,role,path],i)=><div key={name} className="grid grid-cols-[5rem_1fr] items-center gap-3 py-2 sm:grid-cols-[7rem_7rem_1fr]"><div><strong className="block text-ink">{name}</strong><span className="text-xs text-muted">Channel {i+1}</span></div><svg viewBox="0 0 120 32" className="w-full max-w-36" aria-hidden="true"><path d={path} stroke={colors[i%4]} strokeWidth="2" fill="none"/></svg><span className="col-start-2 text-sm text-muted sm:col-start-auto">{role}</span></div>)}<figcaption className="mt-3 text-sm text-muted">Schematic waveforms and typical roles, not captured game audio.</figcaption></figure>}
-export function AlbumListening({entries}){return <div className={panel}>{entries.map(([year,artist,song,album,description])=><div key={song} className="flex gap-4 border-b border-[color:var(--line)] py-4 last:border-0"><div aria-hidden="true" className="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg border border-[color:var(--line)] text-xl text-muted">♫</div><div><strong className="text-ink">{artist} — {song} ({year})</strong><p className="text-sm italic text-muted">{album}</p><p className="my-2 text-sm text-muted">{description}</p><a className="theme-link text-sm" href={search(artist,song)}>Listen on YouTube ↗</a></div></div>)}</div>}
+const routes = [
+  {
+    name: 'Jazz, funk & fusion',
+    roots: 'Blues, gospel and African American jazz. Bebop, soul and funk helped shape electric jazz and jazz-rock.',
+    examples: 'Miles Davis, Chick Corea and Weather Report → Casiopea and The Square',
+    listenFor: 'An active bass and moving chords under a melody you can sing.',
+  },
+  {
+    name: 'Electronic pop',
+    roots: 'Japanese technopop and sophisticated instrumental pop in the 1970s and ’80s.',
+    examples: 'Yellow Magic Orchestra and city pop',
+    listenFor: 'Bright synthetic attacks and short, repeating figures.',
+  },
+  {
+    name: 'Rock & anime',
+    roots: 'Rock and anime theme music of the 1970s and ’80s.',
+    examples: 'Guitar-driven themes and concise screen cues',
+    listenFor: 'A heroic hook that establishes a scene quickly.',
+  },
+]
+
+export function MusicLineage() {
+  return (
+    <figure className={diagram}>
+      <h3>Three routes into the sound</h3>
+      <ul className={styles.mapLegend} aria-label="Line styles">
+        <li><span aria-hidden="true" /> Documented game chronology</li>
+        <li><span aria-hidden="true" /> Musical comparisons</li>
+      </ul>
+      <ol className={styles.mapRoutes} aria-label="Musical traditions compared in the article">
+        {routes.map(({ name, roots, examples, listenFor }) => (
+          <li key={name}>
+            <h4>{name}</h4>
+            <p>{roots}</p>
+            <p className={styles.routeExamples}>{examples}</p>
+            <p>{listenFor}</p>
+          </li>
+        ))}
+      </ol>
+      <div className={styles.mapJoin} aria-hidden="true" />
+      <ol className={styles.mapTimeline} aria-label="Capcom game chronology">
+        <li>
+          <span>1987–1991</span>
+          <strong>Mega Man 1–4</strong>
+          <p>Capcom’s earlier scores establish the series’ musical vocabulary.</p>
+        </li>
+        <li className={styles.mapDestination}>
+          <span>1992</span>
+          <strong>Mega Man 5</strong>
+          <p>Mari Yamaguchi · memorable lead, active accompaniment, compact form</p>
+        </li>
+      </ol>
+      <div className={styles.mapAfter}>
+        <strong>Later retro-electronic echoes</strong>
+        <p>Synthwave, bitpop and later chiptune share some of its aesthetic. Chiptune already existed before 1992.</p>
+      </div>
+      <figcaption className={styles.diagramCaption}>
+        The colored routes mark audible similarities. Yamaguchi’s personal listening and direct influences are undocumented here.
+      </figcaption>
+    </figure>
+  )
+}
+
+const chordLoop = [
+  ['Am7', 'i7', 'Longing'],
+  ['Fmaj7', 'VImaj7', 'Warmth'],
+  ['G', 'VII', 'Momentum'],
+  ['Em7', 'v7', 'Reflection'],
+]
+
+const keyboardChords = [
+  ['C major', [0, 4, 7], 'Bright, stable', 'C, E, G'],
+  ['Cmaj7', [0, 4, 7, 11], 'Dreamy, bittersweet', 'C, E, G, B'],
+  ['Cmaj9', [0, 4, 7, 11, 14], 'Expansive', 'C, E, G, B, D'],
+  ['Cm9', [0, 3, 7, 10, 14], 'Melancholic', 'C, E♭, G, B♭, D'],
+]
+
+const heldMelody = [
+  ['Cmaj7', 'Major third', 'Warm'],
+  ['Am7', 'Perfect fifth', 'Wistful'],
+  ['Fmaj7', 'Major seventh', 'Dreamlike'],
+  ['Dm9', 'Major ninth', 'Unresolved'],
+]
+
+const whiteKeys = [0, 2, 4, 5, 7, 9, 11, 12, 14, 16]
+const blackKeys = [[1, 32], [3, 64], [6, 128], [8, 160], [10, 192], [13, 256], [15, 288]]
+
+function PianoKeys({ notes }) {
+  const fill = (note, fallback) => {
+    if (!notes.includes(note)) return fallback
+    return note >= 10 ? 'var(--game-action)' : 'var(--game-line)'
+  }
+
+  return (
+    <svg viewBox="0 0 320 60" className="w-full" aria-hidden="true">
+      {whiteKeys.map((note, index) => (
+        <g key={note}>
+          <rect x={index * 32 + 1} y="1" width="30" height="58" rx="2" fill={fill(note, '#f1ecdf')} />
+          {notes.includes(note) && <circle cx={index * 32 + 16} cy="48" r="3" fill="var(--game-night)" />}
+        </g>
+      ))}
+      {blackKeys.map(([note, x]) => (
+        <g key={note}>
+          <rect x={x - 9} y="1" width="18" height="35" rx="1" fill={fill(note, '#17223d')} stroke="#17223d" />
+          {notes.includes(note) && <circle cx={x} cy="26" r="3" fill="var(--game-night)" />}
+        </g>
+      ))}
+    </svg>
+  )
+}
+
+function ChordCards({ chords, melody }) {
+  return (
+    <ol className={styles.chordGrid}>
+      {chords.map(([chord, role, feeling]) => (
+        <li key={chord}>
+          {melody && <span className={styles.heldNote}>Melody {melody}</span>}
+          <strong>{chord}</strong>
+          <span>{role}</span>
+          <small>{feeling}</small>
+        </li>
+      ))}
+    </ol>
+  )
+}
+
+export function HarmonyFigures() {
+  return (
+    <>
+      <figure className={diagram}>
+        <h3>Four chords in A minor</h3>
+        <ChordCards chords={chordLoop} />
+        <figcaption className={styles.diagramCaption}>
+          Repeat from Am7. This loop illustrates a harmonic idea, with subjective descriptions of how each chord feels.
+        </figcaption>
+      </figure>
+      <figure className={diagram}>
+        <h3>What the extra notes do</h3>
+        <ul className={styles.keyLegend}>
+          <li><span aria-hidden="true" /> Triad notes</li>
+          <li><span aria-hidden="true" /> Sevenths and ninths</li>
+        </ul>
+        <ul className={styles.keyboardGrid}>
+          {keyboardChords.map(([name, notes, description, pitches]) => (
+            <li key={name}>
+              <strong>{name}</strong>
+              <span>{description} · {pitches}</span>
+              <PianoKeys notes={notes} />
+            </li>
+          ))}
+        </ul>
+        <figcaption className={styles.diagramCaption}>
+          Adding sevenths and ninths changes the chord’s color. The NES can imply these notes over time.
+        </figcaption>
+      </figure>
+      <figure className={diagram}>
+        <h3>Same note, different harmony</h3>
+        <ChordCards chords={heldMelody} melody="E" />
+        <figcaption className={styles.diagramCaption}>
+          The melody remains on E while the harmony changes its function.
+        </figcaption>
+      </figure>
+    </>
+  )
+}
+
+const waves = [
+  {
+    name: 'Pulse 1', role: 'Lead melody', color: 'var(--game-line)',
+    description: 'A sharp enough edge to read through the mix.',
+    path: 'M0 26 V6 H15 V26 H30 V6 H45 V26 H60 V6 H75 V26 H90 V6 H105 V26 H120',
+  },
+  {
+    name: 'Pulse 2', role: 'Harmony, counterpoint or echo', color: '#99b9ff',
+    description: 'An answer, another harmony note, or an arpeggio.',
+    path: 'M0 26 V6 H7 V26 H30 V6 H37 V26 H60 V6 H67 V26 H90 V6 H97 V26 H120',
+  },
+  {
+    name: 'Triangle', role: 'Bassline', color: '#cdafff',
+    description: 'A separate low line that can redirect the harmony.',
+    path: 'M0 26 L15 6 L30 26 L45 6 L60 26 L75 6 L90 26 L105 6 L120 26',
+  },
+  {
+    name: 'Noise', role: 'Percussion', color: 'var(--game-action)',
+    description: 'Percussive attacks and rhythmic definition.',
+    path: 'M0 10 L5 29 L10 8 L15 17 L20 4 L25 28 L30 9 L35 25 L40 5 L45 29 L50 16 L55 3 L60 29 L65 9 L70 16 L75 23 L80 5 L85 27 L90 8 L95 25 L100 12 L105 29 L110 4 L115 25 L120 13',
+  },
+  {
+    name: 'DMC', role: 'Sample playback', color: '#f8ac96',
+    description: 'Sample playback available to the sound driver.',
+    path: 'M0 27 H8 V17 H16 V5 H24 V10 H32 V21 H40 V28 H48 V20 H56 V8 H64 V12 H72 V22 H80 V26 H88 V16 H96 V22 H104 V28 H112 V18 H120',
+  },
+]
+
+export function NesWaveforms() {
+  return (
+    <figure className={diagram}>
+      <h3>Inside the NES sound engine</h3>
+      <p className={styles.diagramCaption}>Ricoh 2A03 audio processing unit</p>
+      <dl className={styles.waveList}>
+        {waves.map(({ name, role, description, path, color }) => (
+          <div key={name} style={{ '--wave-color': color }}>
+            <dt>{name}</dt>
+            <dd>
+              <svg viewBox="0 0 120 32" aria-hidden="true">
+                <path d={path} stroke="currentColor" strokeWidth="2" fill="none" />
+              </svg>
+              <span><strong>{role}</strong>{description}</span>
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <figcaption className={styles.diagramCaption}>
+        Schematic waveforms and typical scoring roles. This figure explains the hardware. The roles can change during a piece.
+      </figcaption>
+    </figure>
+  )
+}
+
+export function AlbumListening({ entries }) {
+  return (
+    <ul className={panel}>
+      {entries.map(([year, artist, song, album, description]) => (
+        <li key={song} className="border-b border-[color:var(--line)] py-4 first:pt-0 last:border-0 last:pb-0">
+          <p className={styles.referenceYear}>{year} · {artist}</p>
+          <strong className="mt-1 block text-ink">{song}</strong>
+          <p className="text-sm italic text-muted">{album}</p>
+          <p className="my-2 text-sm text-muted">{description}</p>
+          <a href={search(artist, song)} className="text-sm">Listen on YouTube ↗</a>
+        </li>
+      ))}
+    </ul>
+  )
+}

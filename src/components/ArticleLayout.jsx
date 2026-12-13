@@ -1,9 +1,12 @@
 import Head from 'next/head'
 import Link from 'next/link'
-import { useRef, useState, useEffect } from 'react'
+import { Fragment, useRef, useState, useEffect } from 'react'
 import { useRouter } from 'next/router'
 import { floor, round } from 'lodash'
 
+import { GameMusicHero, GameMusicPlayback } from '@/components/blog/GameMusicFeature'
+import gameMusicStyles from '@/components/blog/GameMusicFeature.module.css'
+import { gameMusicFeatures } from '@/lib/gameMusicFeatures'
 import { Container } from '@/components/Container'
 import { Prose } from '@/components/Prose'
 import { getArticleSeriesSlug, orderSeriesArticles } from '@/lib/articleSeries'
@@ -42,6 +45,8 @@ function ArrowRightIcon(props) {
 
 export function ArticleLayout({ children, meta, previousPathname: _previousPathname, articles }) {
   const router = useRouter()
+  const feature = gameMusicFeatures[meta.gameMusicTheme]
+  const Playback = feature ? GameMusicPlayback : Fragment
   const { previousArticle, nextArticle } = findPreviousAndNext(articles, meta.date)
   const currentArticle = articles.find((article) => article.title === meta.title && article.date === meta.date)
   const seriesArticles = meta.series
@@ -83,6 +88,35 @@ export function ArticleLayout({ children, meta, previousPathname: _previousPathn
     return () => observer.disconnect()
   }, [drawerDismissed])
 
+  const heading = (
+    <>
+      <time
+        dateTime={meta.date}
+        className={`eyebrow-label order-first flex items-center ${feature ? gameMusicStyles.heroMeta : 'dark:text-slate-400'}`}
+      >
+        <span className="h-4 w-0.5 rounded-full bg-[color:var(--brand-a)] dark:bg-cyan-300/75" />
+        <span className="ml-3">{formatDate(meta.date)}</span>
+      </time>
+      <h1 className="font-display mt-6 text-4xl font-bold leading-tight text-ink dark:text-slate-100 sm:text-5xl">
+        {meta.title}
+      </h1>
+      {meta.series && (
+        <Link
+          href={`/articles/series/${getArticleSeriesSlug(meta.series)}`}
+          className={feature
+            ? gameMusicStyles.seriesLink
+            : 'accent-pill mt-4 self-start text-sm font-semibold hover:underline'}
+        >
+          <span>{meta.series}</span>
+          {Number.isFinite(meta.seriesPart) && (
+            <span className={feature ? undefined : 'opacity-75 dark:text-cyan-200/80'}>Part {meta.seriesPart}</span>
+          )}
+        </Link>
+      )}
+      <div className={feature ? gameMusicStyles.heroMeta : 'mt-3 text-sm text-muted dark:text-slate-400'}>~{readTime} minute read</div>
+    </>
+  )
+
   return (
     <>
       <Head>
@@ -100,45 +134,31 @@ export function ArticleLayout({ children, meta, previousPathname: _previousPathn
             >
               <ArrowLeftIcon className="h-4 w-4 stroke-[color:var(--brand-b)] transition group-hover:stroke-[color:var(--brand-a)] dark:stroke-cyan-300 dark:group-hover:stroke-blue-200" />
             </button>
-            <article>
-              <header className="flex flex-col">
-                <time
-                  dateTime={meta.date}
-                  className="eyebrow-label order-first flex items-center dark:text-slate-400"
-                >
-                  <span className="h-4 w-0.5 rounded-full bg-[color:var(--brand-a)] dark:bg-cyan-300/75" />
-                  <span className="ml-3">{formatDate(meta.date)}</span>
-                </time>
-                <h1 className="font-display mt-6 text-4xl font-bold leading-tight text-ink dark:text-slate-100 sm:text-5xl">
-                  {meta.title}
-                </h1>
-                {meta.series && (
-                  <Link
-                    href={`/articles/series/${getArticleSeriesSlug(meta.series)}`}
-                    className="accent-pill mt-4 self-start text-sm font-semibold hover:underline"
-                  >
-                    <span>{meta.series}</span>
-                    {Number.isFinite(meta.seriesPart) && (
-                      <span className="opacity-75 dark:text-cyan-200/80">Part {meta.seriesPart}</span>
-                    )}
-                  </Link>
+            <article
+              className={feature ? gameMusicStyles.feature : undefined}
+              data-game-music={feature ? meta.gameMusicTheme : undefined}
+            >
+              <Playback>
+                {feature ? (
+                  <GameMusicHero feature={feature}>{heading}</GameMusicHero>
+                ) : (
+                  <header className="flex flex-col">{heading}</header>
                 )}
-                <div className="mt-3 text-sm text-muted dark:text-slate-400">~{readTime} minute read</div>
-              </header>
-              <Prose
-                countRef={contentRef}
-                className={[
-                  'mt-7 text-justify',
-                  meta?.tightListSpacing && '[&_li]:!my-2 [&_li>p]:!my-0 [&_li>ul]:!my-2 [&_li>ol]:!my-2',
-                  meta?.tightSectionSpacing && '[&_hr]:!my-10',
-                ]
-                  .filter(Boolean)
-                  .join(' ')}
-              >
-                {children}
-              </Prose>
-              {hasSeriesLinks && <SeriesNav articles={seriesArticles} currentSlug={currentArticle?.slug} />}
-              <div ref={bottomRef} className="h-px w-full" aria-hidden="true" />
+                <Prose
+                  countRef={contentRef}
+                  className={[
+                    feature ? gameMusicStyles.story : 'mt-7 text-justify',
+                    meta?.tightListSpacing && '[&_li]:!my-2 [&_li>p]:!my-0 [&_li>ul]:!my-2 [&_li>ol]:!my-2',
+                    meta?.tightSectionSpacing && '[&_hr]:!my-10',
+                  ]
+                    .filter(Boolean)
+                    .join(' ')}
+                >
+                  {children}
+                </Prose>
+                {hasSeriesLinks && <SeriesNav articles={seriesArticles} currentSlug={currentArticle?.slug} />}
+                <div ref={bottomRef} className="h-px w-full" aria-hidden="true" />
+              </Playback>
             </article>
           </div>
 

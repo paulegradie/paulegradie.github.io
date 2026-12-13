@@ -1,5 +1,7 @@
 import { ArticleLayout } from '@/components/ArticleLayout'
 import { MusicLineage, HarmonyFigures, NesWaveforms, RoadToMegaMan, AlbumListening } from '@/components/blog/MegaManLineage'
+import { GameMusicPlaylist } from '@/components/blog/GameMusicFeature'
+import { megaManListeningRoute } from '@/lib/gameMusicFeatures'
 import { ListeningVideo } from '@/components/blog/ListeningGuide'
 import { getArticlesProps } from '@/lib/getArticlesProps'
 
@@ -12,6 +14,7 @@ export const meta = {
   description: 'A listening history of Mari Yamaguchi’s Mega Man 5, from Japanese jazz fusion and technopop to the three pitched voices of the NES and a tune my son sings around the house.',
   series: 'Game Music Lineage Analyses',
   seriesPart: 1,
+  gameMusicTheme: 'mega-man-5',
 }
 
 export default (props) => <ArticleLayout meta={meta} {...props} />
@@ -21,13 +24,6 @@ At forty, I'm still a little stunned by the opening of *Mega Man 5*. Thirty-odd 
 My five-year-old son, Lucas, has a much simpler relationship with this music. He bops around the house and sings it. I love hearing that. It also undermines my most convenient explanation for why I feel so strongly about it. I have decades of memories attached to *Mega Man*. Lucas can pick up the tune in 2026 and walk off with it.
 
 So I wanted a genealogy. I can understand why people tell the story of rock and roll by going back to blues, rhythm and blues, gospel, and country. What would the equivalent story sound like if its destination were this little Nintendo opening written by Mari Yamaguchi? Start with the opening itself. The **Opening** accompanies the story sequence. The **Title** is a separate cue, and the **Ending** is where I like to test whether I've been hearing one memorable passage or a composer's broader musical habits. [Capcom’s soundtrack listing](https://store.steampowered.com/app/1484380/Mega_Man_5_Sound_Collection/) · [Original NES credits](https://www.mobygames.com/game/5108/mega-man-5/credits/nes/)
-
-<ListeningVideo videoId="TwDBwb4pzdI" title="the Mega Man 5 opening" start={0} end={37} caption="Original NES soundtrack, chaptered by MEGA ROCK. On the first pass, follow the lead. On the second, try to follow the lowest part." />
-
-<figure>
-  <img src="/images/articles/mega-man-5/rockman-5-title.webp" alt="The Japanese Rockman 5 Famicom title screen with its blue logo and a large number five" width="676" height="603" className="rounded-xl" />
-  <figcaption>Rockman 5 on the Famicom. The title screen has its own music. Game image © Capcom, via <a href="https://www.otakaraou.com/product/103">Otakaraou</a>.</figcaption>
-</figure>
 
 ## Mari Yamaguchi and the sound department at Capcom
 
@@ -39,33 +35,27 @@ There is a question I'd love to ask Yamaguchi. When the idea for the introductio
 
 If you only make time for one sequence, try **“Omens of Love,” “Looking Up,” and then the *Mega Man 5* opening and ending**. The jump from a full band to the NES is the point. Listen for what survives when the instrument sounds change completely.
 
+<GameMusicPlaylist title="Four recordings to compare" tracks={megaManListeningRoute} />
+
 ### The Square — “Omens of Love”
 
 Hirotaka Izumi's “Omens of Love,” on The Square's *R・E・S・O・R・T* from 1985, comes closest to the sensation I was trying to describe. Listen for how quickly the lead gives you a tune worth remembering. Then listen lower. The chord color changes and the rhythmic movement keep the theme from settling down. You can follow the main line easily while the band makes the route underneath it anything but obvious. The emotional directness is what got me. The piece makes the skill of the players serve a melody you can carry away. [Band discography](https://www.tsquare.jp/discography/?page=17) · [Official live archive and composer credit](https://www.tsquare.jp/news/detail/85544)
-
-<ListeningVideo videoId="QhtNh6o2np0" title="T-Square’s Omens of Love" caption="A performance from the band’s official archive. Follow the hook, then listen again for the harmony under it." />
 
 ### Casiopea — “Looking Up”
 
 Casiopea's “Looking Up” opens *Photographs*, released in 1983. This is where I hear the other half of the resemblance. Guitar and keys can state a clean theme while the bass and drums keep producing little surprises. Listen for the gaps between the lead's attacks and for what the bass does in those gaps. It has the forward motion I associate with crossing a room in *Mega Man*, even though the band has the space to syncopate, fill, and stretch. It makes me want to go back to the NES and ask how much of that feeling can be achieved with just a few lines. [Casiopea’s album discography](https://www.casiopea.co.jp/cd/photographs.html)
 
-<ListeningVideo videoId="s5z_QmegP1U" title="Casiopea’s Looking Up" caption="The album recording distributed by Sony Music Direct. Hear how much motion there is below the melody." />
-
 ### Back to Yamaguchi
 
 The opening makes a dramatic statement fast. My ear catches the upper phrase first, then starts to register each movement of the bass as a change in where that phrase is going. Even when the top line is easy to follow, the lower line keeps changing the meaning of the notes above it. That's the quality that made me think of fusion when I revisited the game. The broader ending has more time to let these moving parts play out. Listen to it after both bands and see whether your ear goes straight to the lead again, or whether you now hear the accompaniment first.
-
-<ListeningVideo videoId="TwDBwb4pzdI" title="the Mega Man 5 ending" start={1575} end={1736} caption="The Ending begins at 26:15. Compare its longer phrases with the Opening’s compact statement." />
 
 ## A musical lineage with several routes in
 
 The question is one of **musical evolution**: not simply what sounds like Mega Man, but what traditions existed before it that made these melodies possible in 1992. The closest musical ancestor I can identify is instrumental jazz-rock fusion as interpreted by Japanese musicians, combined with Japanese popular melody and electronic music. The compositional language and the electronic sound have separate histories which converged in Japanese game music.
 
-<MusicLineage />
-
 If we trace the musical DNA further back, we arrive at African-American jazz, blues, soul and funk. Rather than following only the branch that produced conventional rock, we follow the branch that produced electric jazz and fusion. Chiptune is a medium as much as a genre: the NES could play blues, reggae or classical music too. The musical vocabulary is what interests me.
 
-<MusicLineage deep />
+<MusicLineage />
 
 ### The pivotal mutation: jazz goes electric
 
@@ -91,18 +81,6 @@ Japanese fusion bands made especially vivid use of that vocabulary. In The Squar
 Yellow Magic Orchestra offers a second route in. In **“Rydeen”**, from *Solid State Survivor* in 1979, the electronic sound is fundamental to how the melody moves. Think about what the repeating pitches and precise attacks do to your sense of speed. YMO's instruments and the NES sound chip are different systems, but “Rydeen” makes it easy to hear a short, brightly articulated synthesized phrase as the star of a track. Toshiki Kadomatsu's **“Sea Line”**, from the 1987 instrumental album *Sea Is a Lady*, is an adjacent example. The lead has the sheen and clarity of a bright pop production while the rhythm section keeps an instrumental groove alive for much longer than a game introduction normally allows. [YMO’s official video](https://www.youtube.com/watch?v=Yxep-gS-Btg) · [Kadomatsu’s official performance of the 2017 remake](https://www.youtube.com/watch?v=6BsMzNzlmTs)
 
 <ListeningVideo videoId="Yxep-gS-Btg" title="Yellow Magic Orchestra’s Rydeen" caption="ALFA Music’s official video. Notice how repetition and precise attacks give the phrase its shape." />
-
-<figure className="not-prose my-8 text-left">
-  <div className="surface-card rounded-2xl p-5">
-    <ul className="grid gap-4 sm:grid-cols-3">
-      <li className="border-l-2 border-[color:var(--brand-a)] pl-3"><strong className="text-ink">Jazz-rock and jazz-funk</strong><p className="mt-1 text-sm text-muted">An independent bass, groove and changing harmonic colors.</p></li>
-      <li className="border-l-2 border-[color:var(--brand-a)] pl-3"><strong className="text-ink">Japanese melodic fusion</strong><p className="mt-1 text-sm text-muted">A clear lead hook over a band that keeps moving.</p></li>
-      <li className="border-l-2 border-[color:var(--brand-a)] pl-3"><strong className="text-ink">Technopop and instrumental pop</strong><p className="mt-1 text-sm text-muted">Bright synthetic attacks, repeated figures and concise themes.</p></li>
-    </ul>
-    <div className="mt-5 border-t border-[color:var(--line)] pt-4"><strong className="text-ink">What I hear converging in Mega Man 5</strong><p className="mt-1 text-sm text-muted">A portable melody, an active bass and accompaniment, and a short form designed for a game screen.</p></div>
-  </div>
-  <figcaption className="mt-3 text-sm text-muted">A map of musical comparisons. It traces audible relationships from records to the game without assigning a listening history to Yamaguchi.</figcaption>
-</figure>
 
 ### T-Square: when fusion puts melody first
 
@@ -165,19 +143,6 @@ The NES's Ricoh 2A03 audio hardware gives a composer two pulse channels, a trian
 <figure>
   <img src="/images/articles/mega-man-5/nes-console.webp" alt="A front-loading Nintendo Entertainment System and its rectangular controller" width="960" height="521" loading="lazy" className="rounded-xl bg-white p-3" />
   <figcaption>The front-loading NES and its controller. Photograph by Evan-Amos, public domain, via <a href="https://commons.wikimedia.org/wiki/File:NES-Console-Set.png">Wikimedia Commons</a>.</figcaption>
-</figure>
-
-<figure className="not-prose my-8 text-left">
-  <div className="surface-card overflow-hidden rounded-2xl p-5">
-    <dl className="grid gap-3 text-sm sm:grid-cols-[7rem_1fr]">
-      <dt className="font-semibold text-ink">Pulse 1</dt><dd className="border-l-2 border-sky-500 pl-3 text-muted">Lead, with a sharp enough edge to read through the mix.</dd>
-      <dt className="font-semibold text-ink">Pulse 2</dt><dd className="border-l-2 border-blue-500 pl-3 text-muted">An answer, another harmony note, or an arpeggio.</dd>
-      <dt className="font-semibold text-ink">Triangle</dt><dd className="border-l-2 border-violet-500 pl-3 text-muted">A separate low line that can redirect the harmony.</dd>
-      <dt className="font-semibold text-ink">Noise</dt><dd className="border-l-2 border-amber-500 pl-3 text-muted">Percussive attacks and rhythmic definition.</dd>
-      <dt className="font-semibold text-ink">DMC</dt><dd className="border-l-2 border-slate-400 pl-3 text-muted">Sample playback, available to the driver.</dd>
-    </dl>
-  </div>
-  <figcaption className="mt-3 text-sm text-muted">Typical NES scoring roles. This is a guide to hearing the layers, rather than a transcription of which channels are active at each moment.</figcaption>
 </figure>
 
 <NesWaveforms />
