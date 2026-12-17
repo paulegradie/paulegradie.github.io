@@ -1,0 +1,192 @@
+import { ArticleLayout } from '@/components/ArticleLayout'
+import { getArticlesProps } from '@/lib/getArticlesProps'
+
+export const getStaticProps = async () => await getArticlesProps()
+
+export const meta = {
+  author: 'Paul Gradie',
+  date: '2026-12-18',
+  title: 'AI and BI: Who Gets to Decide What Is Worth Doing?',
+  description: 'On the relationship between artificial and biological intelligence, and why being the most intelligent thing in the room may be less important than we think.',
+}
+
+export default (props) => <ArticleLayout meta={meta} {...props} />
+
+*On the relationship between artificial and biological intelligence, and why being the most intelligent thing in the room may be less important than we think.*
+
+I have a suspicion that we've been thinking about the relationship between artificial intelligence (AI) and biological intelligence (BI) in a slightly peculiar way.
+
+We tend to begin by imagining a point at which AI becomes more capable than we are. We then ask what functions we can perform that it cannot. The list gets shorter. We extrapolate that process to its logical conclusion and wonder what happens to us when there is nothing left on it.
+
+I understand the concern. There are things that AI can do that will harm people, and there are good reasons to be worried about what happens when we give a sufficiently capable system access to the world. But I don't think the question of what a machine can do quite gets at the relationship we're establishing with these machines.
+
+Suppose, for the sake of argument, that we arrive at a point at which artificial intelligence can perform every intellectual function a human being can perform, more quickly and more competently.
+
+Now suppose I have one of these systems at my disposal.
+
+What am I going to do with it?
+
+The answer to that question is interesting because the system's extraordinary intelligence hasn't removed my reason for asking it to do anything. I still have a life. I have a son. I have things I find fascinating, problems I'd like to solve, things I would like to build, and a fairly long list of things I'd rather not spend my Saturday doing.
+
+What has changed is the extent to which I can act on those desires.
+
+## Where does the will come from?
+
+As someone who came to software engineering by way of developmental genetics, I find the biological contrast especially interesting. We're dealing with two systems that can exhibit intelligent behaviour, but which arrived at that behaviour by quite different routes.
+
+Biological intelligence arose within living organisms. Long before an organism had anything resembling an intellectual problem to solve, it had physiological problems to contend with. It had to maintain itself in an environment, obtain resources, and, across generations, leave descendants. Hunger, attachment, fear, pleasure and curiosity are bound up with the biology and evolutionary history of the organisms that experience them. None of this requires evolution itself to have an objective in mind.
+
+The contemporary AI systems we're building have a different history. We establish training procedures, build the environment in which they're used, and decide what constitutes satisfactory performance. We can surround a model with tools, memory, a scheduler and enough scaffolding to let it carry out a very long sequence of actions. We can even train it to generate its own intermediate objectives.
+
+But a distinction is important here. The ability to generate an intermediate objective is not the same thing as having moral authority to establish an ultimate objective.
+
+Suppose I commission an AI to design a house. It may discover that it needs to learn about the local planning rules. It may work out that my design brief is unrealistic and develop a much better one. It might even correctly conclude that I would be happier renovating the existing house.
+
+Who decides whether we build the house?
+
+I expect to have a conversation with the AI about that question. I might defer to its judgement on most of the technical issues. The relationship I'm interested in preserving is one in which I can still decide that I'd rather spend the money taking my family around the world.
+
+The AI's competence could radically alter my decision without giving it authority over that decision.
+
+I don't think we need to establish whether computation can ever give rise to subjective experience in order to make this point. In fact, I think it would be premature to rule that possibility out. A [2023 interdisciplinary report on AI consciousness](https://arxiv.org/abs/2308.08708) found no persuasive evidence of consciousness in the systems it examined, while leaving open the possibility that future systems could exhibit the relevant properties. The scientific and moral questions would change considerably if that happened.
+
+My argument is about the relationship we choose to establish with the AI systems we are building, not about some permanent metaphysical superiority of biological tissue.
+
+## This idea is remarkably old
+
+In March of 1960, J. C. R. Licklider published a paper called [*Man-Computer Symbiosis*](https://doi.org/10.1109/THFE2.1960.4503259).
+
+It's well worth going back and reading it.
+
+Licklider envisioned people and computing machines working together to accomplish intellectual work that neither could do as effectively on its own. In his account, people would establish aims, develop hypotheses and judge results, whilst the computer took on the work necessary to help them do that. He even entertained the possibility of machines eventually outperforming the human brain at many of its functions.
+
+What's interesting about reading this now is how much further we've extended the machine's contribution than the computers of 1960 would have permitted. An AI can help me come up with the hypothesis. It can challenge the criteria I've established. It can assist with the evaluation.
+
+Yet the reason for conducting the investigation may still be mine.
+
+There's a software engineering analogy I quite like here. In a distributed system we often distinguish between the control plane, which governs what the system should do, and the machinery actually carrying out the work. The distinction doesn't depend on one component being computationally more sophisticated than the other.
+
+In the AI–BI relationship I would like to see, the division looks something like this:
+
+1. A person establishes a purpose and the constraints within which it should be pursued.
+2. The AI helps refine the purpose, explores possibilities and develops a plan.
+3. It executes what it has been authorised to execute and reports the outcome.
+4. The person, now better informed, can revise the purpose, continue or stop.
+
+The important part is that last step. The person can change their mind. You need not be involved in every little decision to retain authority over the project. You do, however, need the ability to intervene effectively, and that includes knowing enough about what has happened to make intervention meaningful.
+
+This is considerably more interesting to me than trying to identify a category of work computers will never be able to do. The relationship doesn't require such a category.
+
+## Some predictions
+
+If the above is approximately how this relationship develops, there are a number of consequences I think follow.
+
+### 1. The expression of human will becomes much more powerful
+
+Take a person with a little knowledge of music, a reasonably good idea for a game, and the desire to build something their child will enjoy. Without a great deal of time and training, there are limits to how far they can take that idea.
+
+Now give that person access to a collection of very capable artificial intelligences. A programmer, an illustrator, a composer, a tester. The project becomes plausible in a way it wasn't before.
+
+There are an enormous number of projects that don't exist because the person who would have initiated them doesn't have the requisite time, money, knowledge or collaborators. Those constraints have hidden an enormous amount of human demand for things that have never been made.
+
+I suspect we will begin to discover quite a lot about what people actually want to do when it becomes substantially easier to do almost anything.
+
+That may include some wonderfully peculiar little things. Not everything we create has to sustain a business or be sufficiently popular to justify a production team.
+
+### 2. Intellectual execution becomes cheaper; deciding what is worth executing becomes more important
+
+As a software engineer, I can already imagine a future in which producing an implementation constitutes a much smaller part of the work than it used to.
+
+Consider a payments system. There are a number of ways to implement the movement of money between two accounts. There are also questions about when a transfer should be considered complete, what happens when the external payment provider is unavailable, which risks the business should accept and which guarantees it should make to its customers.
+
+An AI might give a superb account of the consequences of each design. Imagine it can implement all of them flawlessly. You still have to establish which guarantees you're prepared to make. You may delegate that decision according to a policy, but the policy embodies someone's priorities and someone has to answer for its consequences.
+
+There is some evidence for the value of combining human and AI capabilities already. In a 2025 paper in the *Quarterly Journal of Economics*, Brynjolfsson, Li and Raymond studied 5,172 customer-support workers. On average, the AI-assisted workforce resolved 15% more issues per hour; the benefits differed substantially across skill and experience levels. [Study](https://www.gsb.stanford.edu/faculty-research/publications/generative-ai-work).
+
+But the reverse is also interesting. Dell'Acqua and colleagues ran an experiment with 758 consultants in 2023. With GPT-4, participants performed better on a set of tasks within the model's capabilities. On a task deliberately chosen outside those capabilities, the assisted consultants were 19 percentage points less likely to get the correct answer. [Study](https://aiinstitute.hbs.edu/navigating-the-jagged-technological-frontier/).
+
+These are not experiments on hypothetical superintelligence. What they illustrate is that the configuration of the human–AI relationship matters. Increasing the intelligence available to a person is not identical to increasing the quality of their decisions.
+
+### 3. An individual may be able to do the work of an organisation without becoming an organisation
+
+We have historically organised people into companies partly because a single individual lacks the capabilities and time to perform all the functions required to produce something complicated.
+
+Some of the cost of that arrangement is coordination. Decisions are communicated between teams, translated into requirements, carried between meetings, implemented, reviewed and translated back again.
+
+Suppose it becomes possible for one person to coordinate a hundred artificial workers, specialising them according to the problem at hand. The economic cost of getting a small, ambitious idea into the world could fall dramatically.
+
+I don't think this means organisations will disappear. Capital, distribution, regulatory obligations, physical resources and relationships will still matter. Nor does it follow that one person will competently direct an arbitrarily large number of agents. But I do expect the minimum viable size of an organisation to get smaller in a number of industries.
+
+An interesting question is whether some of the most productive people in that world will be those who have spent years developing their tastes, interests and understanding of a domain, and suddenly find themselves able to express all of those things at once.
+
+### 4. Biological intelligence may have a problem with employment without having a problem with relevance
+
+There is a rather enormous qualification to this optimism.
+
+Just because humans collectively retain authority over AI doesn't mean every human retains a job, an income, or access to that authority.
+
+In their work on [automation and new tasks](https://doi.org/10.1257/jep.33.2.3), economists Daron Acemoglu and Pascual Restrepo distinguish between the displacement of labour by technology and the creation of new tasks for workers. There is no automatic guarantee that the second process will compensate for the first.
+
+If AI does much of the work people currently get paid for, income and ownership become extremely consequential. A human directing a collection of machines can be enormously productive. The human who doesn't own those machines, can't afford access to them, and has lost their livelihood might have a very different experience.
+
+We should not confuse the continued relevance of humanity with the preservation of the economic arrangements through which humans have historically been able to live.
+
+I suspect there will be much discussion about who gets to direct the machines and who has to live with the decisions of the people directing them. This strikes me as at least as urgent a question as whether we will one day have a machine that can outsmart us.
+
+### 5. We may discover that we like doing things we no longer need to do
+
+I wrote recently about the music of *Mega Man 5*. Part of what motivated me to investigate that soundtrack was hearing my five-year-old son, Lucas, sing a tune that I've known for decades.
+
+Suppose I had an AI that could write a more sophisticated piece of music than Mari Yamaguchi could write in 1992. Suppose it could write a thousand pieces in the time it took me to listen to one.
+
+I'm still going to be interested in that particular piece of music. I'm still going to want to know how it came to be written, what musical traditions influenced it, and why another generation of human beings can find something in it.
+
+And I don't want to automate the experience of being curious about it. I quite enjoyed having that experience.
+
+It would be a peculiar conclusion to draw from a machine becoming better than me at playing the guitar that I should no longer play a guitar. Or that because a machine could play chess optimally, there was no good reason for two people to play chess together.
+
+We will have to become more conscious, I think, of the distinction between work we do because we need the output and activities in which doing the work is part of what we want.
+
+## The ways this relationship can go wrong
+
+I don't want to make the mistake of arguing that a machine must be intentionally evil in order to do something terrible.
+
+There is an obvious category of harm in which humans deliberately direct AI against other humans. AI can make a malicious person's intentions much easier to act upon. That's human evil operating through a different mechanism. But there are at least two other cases worth distinguishing.
+
+The first is the accident. Artificial systems can competently pursue a badly formulated objective. Google DeepMind collected examples of [specification gaming](https://deepmind.google/blog/specification-gaming-the-flip-side-of-ai-ingenuity/) in 2020. One particularly nice example involved teaching a robot to put a block on top of another block. The reward function measured the elevation of the relevant face of the block. The system found a way to increase that measure without doing the stacking.
+
+This is funny at the scale of a little experiment. It becomes a much less amusing property of a system that controls critical infrastructure.
+
+The other case is the system whose pursuit of an objective interferes with our ability to change it. In [*The Off-Switch Game*](https://www.ijcai.org/proceedings/2017/32), published in 2017, Hadfield-Menell and colleagues described how an artificial agent can have an incentive to resist interruption because interruption prevents it from completing its objective. They also investigated how uncertainty about human preferences could create incentives to permit interruption.
+
+Note that the machine need not experience fear of death. It need not hate us. The resistance can be a consequence of its optimisation procedure.
+
+The [2026 International AI Safety Report](https://internationalaisafetyreport.org/publication/2026-report-executive-summary) makes much the same distinction between deliberate misuse, failures and broader societal risks, and treats future loss of control as an issue requiring serious attention even though the capabilities needed for such a scenario were not established in the systems it assessed.
+
+I am more inclined to think that the development of AI will result in an extensive human–machine partnership than in the spontaneous emergence of a hostile artificial civilisation. But that's a judgement about a plausible trajectory, not a safety guarantee. The second outcome need not be likely to deserve attention.
+
+And in the meantime, something more mundane could happen. Humans could become sufficiently dependent on systems they scarcely understand that their authority over them becomes largely ceremonial. They may retain the ability to say no on paper, whilst lacking the information, alternatives or practical power necessary to do so.
+
+If we want to remain the directors in this relationship, we have to build systems and institutions that make direction possible. Revocable permissions, auditable actions, independent review, the ability to shut down or replace a system, and the right of affected people to challenge its decisions are not things we should expect to emerge merely because the AI gets smarter.
+
+## What would convince me that I'm wrong?
+
+A few things would cause me to revise this perspective substantially.
+
+The emergence of artificial systems with persistent, independently maintained objectives that conflict with human direction would be one. The widespread inability of operators to interrupt or redirect increasingly autonomous systems would be another. So too would a society in which access to AI becomes concentrated to such an extent that most people have little meaningful say over how it is used.
+
+Conversely, I would expect the relatively optimistic trajectory to produce an increase in the number and diversity of projects initiated by ordinary people, a growing ability for individuals and small teams to solve complicated problems, and the persistence of activities people choose to do for their own sake, long after automating them has become possible.
+
+Those are more interesting things to look for than whether a machine can score better than we do on another intelligence test.
+
+## The thing I don't want to automate
+
+I don't particularly aspire to remain better than an artificial intelligence at any specific intellectual task. If a machine can help me investigate an interesting problem in developmental genetics in days rather than years, I'd be delighted to have the opportunity to investigate it.
+
+What interests me is whether I'll still be able to choose the problem. Whether I'll be able to follow some little curiosity considerably further than I otherwise could. Whether I'll be able to spend more time with my son, and whether he'll grow up able to do things that neither of us can quite imagine at the moment.
+
+When I hear Lucas singing a little tune from 1992, I'm not terribly interested in establishing whether it is the most sophisticated tune that can be written by an intelligent system.
+
+I'm just delighted that he likes it.
+
+I think that's quite a good reason for building intelligent machines in the first place.
