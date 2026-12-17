@@ -210,18 +210,21 @@
   display: grid;
   grid-template-columns: repeat(4,minmax(0,1fr));
   gap: 0.5rem;
-  padding: 0.8rem 0 0;
+  padding: 0.8rem 0;
   position: relative;
 }
-.specialists::before { content: ''; position: absolute; top: 0; left: 12.5%; right: 12.5%; border-top: 1px solid var(--muted); }
+.specialists::before, .specialists::after { content: ''; position: absolute; top: 0; left: 12.5%; right: 12.5%; border-top: 1px solid var(--muted); }
+.specialists::after { top: auto; bottom: 0; }
 .specialists li { position: relative; min-width: 0; background: color-mix(in srgb,var(--machine) 9%,var(--panel)); border: 1px solid #7480ae; border-radius: 0.55rem; display: grid; justify-items: center; text-align: center; gap: 0.35rem; padding: 0.75rem 0.35rem; }
-.specialists li::before { content: ''; position: absolute; top: -0.85rem; left: 50%; height: 0.8rem; border-left: 1px solid var(--muted); }
+.specialists li::before, .specialists li::after { content: ''; position: absolute; top: -0.85rem; left: 50%; height: 0.8rem; border-left: 1px solid var(--muted); }
+.specialists li::after { top: auto; bottom: -0.85rem; }
 .specialists li span { color: var(--machine); font-weight: 750; font-size: 0.96rem; letter-spacing: -0.04em; }
 .specialists li strong { font-size: 0.78rem; line-height: 1.25; overflow-wrap: anywhere; }
 .output { width: min(100%, 23rem); justify-self: center; padding: 0.9rem; text-align: center; border: 1px solid var(--bio); background: #243e36; border-radius: 0.6rem; }
 
 .risks { display: grid; gap: 0.75rem; }
 .risk { --risk-color: var(--coral); border: 1px solid var(--line); border-left: 3px solid var(--risk-color); border-radius: 0.55rem; padding: 0.85rem; background: var(--panel); }
+.risk.misuse { --risk-color: var(--coral); }
 .risk.failure { --risk-color: var(--amber); }
 .risk.control { --risk-color: var(--machine); }
 .risk h4 { color: var(--risk-color); font-size: 0.99rem; font-weight: 680; margin-bottom: 0.7rem; }
@@ -244,7 +247,7 @@
   .stepNumber { width: 1.6rem; height: 1.6rem; }
   .steps li:not(:last-child)::after { left: 1.47rem; }
   .specialists { grid-template-columns: repeat(2,minmax(0,1fr)); padding: 0; }
-  .specialists::before, .specialists li::before { display: none; }
+  .specialists::before, .specialists::after, .specialists li::before, .specialists li::after { display: none; }
   .riskFlow { grid-template-columns: minmax(0,1fr); gap: 0.3rem; }
   .riskArrow { transform: rotate(90deg); line-height: 1; }
 }
