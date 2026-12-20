@@ -1,0 +1,231 @@
+import { ArticleLayout } from '@/components/ArticleLayout'
+import { getArticlesProps } from '@/lib/getArticlesProps'
+import { KeyPoint } from '@/components/blog/Callout'
+
+export const getStaticProps = async () => await getArticlesProps()
+
+export const meta = {
+  author: 'Paul Gradie',
+  date: '2026-12-20',
+  title: 'When Mathematics Starts Eating Its Own Tail',
+  description:
+    'AI is often described as mathematics applied to problems. But what happens when mathematical systems are implemented, connected to the world, and used to improve the mathematics that builds the next system?',
+  series: 'The Mathematics of Intelligence',
+  seriesPart: 1,
+  tightSectionSpacing: true,
+}
+
+export default (props) => <ArticleLayout meta={meta} {...props} />
+
+### AI is mathematics applied to the world. But mathematics can also be applied to the mathematics that makes AI.
+
+There is a phrase I keep returning to:
+
+**AI is just mathematics.**
+
+It is an intentionally deflationary sentence. It pushes back against the tendency to treat artificial intelligence as a kind of digital ghost: an alien mind that has arrived from somewhere outside the ordinary structure of the world.
+
+A neural network is mathematics. Its parameters are numbers. Its operations are functions. Its training process is optimization. Its outputs are the result of transformations through a very large mathematical object.
+
+But the sentence becomes more interesting when we turn it around.
+
+If AI is mathematics implemented, then we should ask what happens when mathematics becomes capable of acting on mathematics.
+
+What happens when a mathematical system can solve mathematical problems, write the code that implements its solutions, inspect the resulting system, find weaknesses in it, propose a better architecture, and run the whole loop again?
+
+That is what I mean by mathematics becoming **self-predatory**.
+
+I do not mean that mathematics has intentions, hunger, or a secret evolutionary drive. I mean something more mechanical and, in some ways, more consequential: once mathematical descriptions are implemented as operating systems, programs, models and institutions, they can begin to consume, transform and improve other mathematical descriptions.
+
+Mathematics becomes an environment in which more mathematics can operate.
+
+<KeyPoint>AI is not mathematics escaping into a new substance. It is mathematics placed in a feedback loop with the world—and then used to redesign the loop.</KeyPoint>
+
+## The first loop: describing a problem
+
+For most of human history, mathematics was primarily representational.
+
+We used it to describe quantities, shapes, motion, uncertainty and relationships. A mathematical model stood beside the world. It could tell us something about a bridge, a planet or a population, but it did not independently alter the bridge, planet or population.
+
+Implementation changed the relationship.
+
+A mathematical description could become a machine. A function could become a program. A statistical model could become a forecasting system. An optimisation problem could become a controller. A proof could become a verification procedure.
+
+The path began to look like this:
+
+<figure className="my-8">
+  <svg viewBox="0 0 760 260" role="img" aria-label="A feedback loop from mathematical description to implementation, deployment, measurement and improved mathematics" className="w-full text-zinc-700 dark:text-zinc-300">
+    <defs>
+      <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+        <path d="M0,0 L8,4 L0,8 z" fill="currentColor" />
+      </marker>
+    </defs>
+    <g fill="none" stroke="currentColor" strokeWidth="1.6" markerEnd="url(#arrow)">
+      <path d="M155 86 H255" />
+      <path d="M345 86 H445" />
+      <path d="M535 86 H635" />
+      <path d="M680 115 C680 205 120 220 80 130" />
+    </g>
+    <g fill="currentColor" fontSize="14" textAnchor="middle">
+      <text x="110" y="72">mathematical</text><text x="110" y="91">description</text>
+      <text x="300" y="72">implemented</text><text x="300" y="91">system</text>
+      <text x="490" y="72">world</text><text x="490" y="91">interaction</text>
+      <text x="680" y="72">measurement</text><text x="680" y="91">and feedback</text>
+      <text x="380" y="226">the next mathematical description is changed by what the system learned</text>
+    </g>
+    <g fill="none" stroke="#0d9488" strokeWidth="2">
+      <rect x="55" y="48" width="110" height="64" rx="10" />
+      <rect x="245" y="48" width="110" height="64" rx="10" />
+      <rect x="435" y="48" width="110" height="64" rx="10" />
+      <rect x="625" y="48" width="110" height="64" rx="10" />
+    </g>
+  </svg>
+  <figcaption className="text-center text-sm text-zinc-500">Once a mathematical description is implemented, its consequences become data for the next description.</figcaption>
+</figure>
+
+The system does not need to be conscious for this loop to matter. It only needs to be able to produce changes that become inputs to another round of modelling.
+
+A trading algorithm changes the market data that future models learn from. A recommendation system changes the behaviour that it later predicts. A language model writes code that becomes training material for later models. A theorem-proving system discovers lemmas that alter the search space available to the next theorem-proving system.
+
+The mathematics is no longer sitting outside the object of study. It is participating in the construction of the object it studies.
+
+## “Predatory” does not mean hostile
+
+The word *predatory* is deliberately provocative, but the mechanism is not necessarily aggressive.
+
+A predator consumes a resource and changes the population around it. In the sense I mean, mathematical systems consume structure. They find regularities, compress them, exploit them, and use the result to generate new structure.
+
+An optimiser consumes an objective function.
+
+A learner consumes examples.
+
+A compiler consumes a representation of a program and produces another representation that can run more efficiently.
+
+A theorem prover consumes axioms and rules and produces consequences.
+
+A research agent consumes a question, a corpus, a set of tools and a budget of computation. It returns hypotheses, experiments, code and new questions.
+
+None of these systems needs a biological appetite. The “predation” is in the relation: one formal structure is used to transform another.
+
+This gives us a useful way to think about the current AI transition. We are not merely building machines that use mathematics to answer human questions. We are building machines that can use mathematics to improve the machinery by which mathematics is generated, tested and deployed.
+
+That is a different kind of recursion.
+
+## The second loop: AI solving the mathematics of AI
+
+The obvious example is model development.
+
+We specify an architecture. We choose an objective. We train the system. We evaluate it. We inspect the failures. Then we use those results to choose a new architecture, a new objective or a new training procedure.
+
+For a long time, humans were the main source of the redesign. AI systems supplied measurements and suggestions, but people performed the conceptual work.
+
+That boundary is becoming less stable.
+
+An AI system can now assist with:
+
+- designing neural architectures;
+- generating training and evaluation code;
+- constructing synthetic data;
+- finding bugs in optimisation procedures;
+- proving properties of programs;
+- proposing experiments;
+- analysing failed runs;
+- writing the next version of the system.
+
+The important point is not that any individual task is magical. The important point is that the tasks compose.
+
+If a system can make enough useful contributions to the next system, then the development process contains a feedback loop in which an implemented mathematical object helps produce its successor.
+
+This does not automatically imply an intelligence explosion. Bottlenecks remain: compute, energy, data quality, hardware, experimental throughput, objective design, institutional coordination and the difficulty of knowing whether an improvement is real.
+
+But the loop can still accelerate.
+
+It is enough for each generation to make the next generation slightly easier to build.
+
+## Learning changes when the learner can build the curriculum
+
+This has implications for how we teach AI—and how we learn alongside it.
+
+A conventional learner receives a curriculum designed by someone else. The sequence is arranged so that concepts become progressively available: arithmetic before algebra, algebra before calculus, simple programs before distributed systems.
+
+An AI system that can analyse its own failures can begin to participate in curriculum construction. It can generate examples at the edge of its current competence, identify a missing concept, create exercises, test alternative explanations and measure whether the intervention worked.
+
+That sounds purely beneficial. Often it will be.
+
+But there is a deeper shift. The learner is no longer only learning the subject. It is learning how to alter the conditions under which it learns the subject.
+
+This makes the distinction between *knowledge* and *learning dynamics* less useful. The system is acquiring both a map of the domain and a model of the process by which its map can improve.
+
+Human education may move in the same direction. The most valuable skill may not be memorising a fixed body of facts, but learning how to construct productive feedback loops:
+
+1. state a problem precisely;
+2. create a representation of it;
+3. implement or test the representation;
+4. inspect the result;
+5. identify the mismatch;
+6. revise the representation;
+7. repeat.
+
+That is mathematical thinking even when no equations appear on the page.
+
+## The danger is not only superintelligence
+
+The self-predatory framing also changes how we think about risk.
+
+The common picture of AI risk focuses on an agent with a goal, a plan and access to tools. That picture matters, but it is not the only route to danger.
+
+A system can produce harmful feedback without possessing a persistent desire.
+
+A model optimised for engagement can reshape attention. A ranking algorithm can alter political behaviour. A financial model can change the market it predicts. A bureaucratic scoring system can transform a social category into a life outcome.
+
+The danger comes from feedback, not necessarily from hostility.
+
+When a system’s predictions become inputs into the world, and the world’s changed state becomes new training data, the system can reinforce its own assumptions. It may begin to “see” the world it helped create as confirmation that it was right.
+
+This is a kind of operational circularity:
+
+- the model predicts a pattern;
+- institutions act on the prediction;
+- the action creates the pattern;
+- the model is trained on the resulting data;
+- the model appears more accurate.
+
+A system can become increasingly effective at producing evidence for its own worldview.
+
+That is why evaluation cannot remain a one-time test performed before deployment. We need to understand how implemented models change the environments in which they operate.
+
+## Mathematics is not a mind—but it can make minds
+
+There is a temptation to make the phrase “AI is just math” do too much work. Mathematics alone does not explain everything that matters about an AI system.
+
+A deployed model also has an interface, a context window, a memory system, tools, permissions, users, incentives and a position inside an institution. Those things shape what the mathematics can do.
+
+Still, the mathematical substrate matters because it is unusually portable. A mathematical operation can be copied, scaled, composed with other operations and embedded in systems that act repeatedly.
+
+That portability is what allows mathematics to become self-referential in practice.
+
+A mathematical system can model a mind. It can model the learning process of a mind. It can model the hardware on which that model runs. It can propose changes to the model, the learning process or the hardware. Then those proposals can be implemented and evaluated by further mathematical systems.
+
+At some point, asking whether the system is “really mathematics” begins to feel like asking whether a city is “really geology.” The answer is yes at one level, but the interesting question is what new behaviours become possible when the substrate is organised into layers.
+
+## What should we learn from this?
+
+The first lesson is that AI education should include more than model architecture and prompting. It should teach feedback systems, experimental design, measurement, causal reasoning and the difference between a model’s success and the world becoming more compatible with the model.
+
+The second is that mathematical literacy is becoming a form of systems literacy. We need to understand not just what an equation says, but what happens when it is implemented: who acts on it, what data it changes, and what later systems will learn from those changes.
+
+The third is that “human in the loop” is not a sufficient safety principle by itself. A human can be part of a feedback loop without understanding its dynamics. The relevant question is not merely whether a person approved the output. It is whether anyone can see how the output will reshape the environment that produces future outputs.
+
+And the fourth is more hopeful.
+
+If mathematics can be placed in loops that improve mathematical systems, then the same loops can be designed deliberately. We can build systems that search for counterexamples, preserve uncertainty, expose their assumptions, compare rival models and interrupt feedback when the world begins to reward a mistake.
+
+Mathematics does not have to eat itself blindly.
+
+We can decide which loops to create, which ones to constrain, and which forms of self-improvement deserve to continue.
+
+The future of AI may therefore depend less on whether mathematics becomes intelligent than on whether we become good stewards of mathematics once it is implemented.
+
+Because after implementation, mathematics is no longer only something we use to describe the world.
+
+It becomes one of the things through which the world changes.
