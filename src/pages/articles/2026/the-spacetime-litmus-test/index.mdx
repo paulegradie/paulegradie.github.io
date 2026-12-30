@@ -121,6 +121,88 @@ So the model answered the *literal* request — mesh, sphere, gravity equation, 
 
 That was the signature of the era: pattern-match the request into code that compiles and looks right, without actually simulating the thing being asked about.
 
+### 29 November 2023: the recovered rubber-sheet experiment
+
+**Update, 31 December 2026:** I have since found another of my original Python files from 2023, dated 29 November. Until now I only had the lattice example above to illustrate this period. This one is an especially interesting piece of the puzzle, because it is a different approach to essentially the same problem.
+
+#### Which ChatGPT was this?
+
+My recollection is that I was using GPT-4. OpenAI had [released GPT-4 on 14 March 2023](https://openai.com/index/gpt-4/), making it available to ChatGPT Plus subscribers. Just 23 days before this file was saved, on 6 November, OpenAI [announced GPT-4 Turbo at DevDay](https://openai.com/index/new-models-and-developer-products-announced-at-devday/) with a 128K-token context window and an API preview called `gpt-4-1106-preview`. The [same day's ChatGPT announcement](https://openai.com/index/introducing-gpts/) described a refreshed Plus experience that combined data analysis, browsing and image generation without changing model modes.
+
+This puts the experiment squarely in the GPT-4/GPT-4 Turbo era, not the later GPT-4o generation. But the Python file does not contain the original conversation, the precise prompt, or a model identifier. GPT-3.5 was also still available, so the artifact alone cannot establish the model family, let alone whether it was the original GPT-4 or the newly introduced Turbo variant.
+
+#### What it actually produced
+
+<figure>
+  <img src="/images/articles/spacetime-litmus-test/spacetime-2023-original.webp" alt="Original Matplotlib view of a yellow-green surface that dips into a narrow purple well, with a yellow point at the origin." width="1200" height="960" loading="lazy" className="rounded-xl bg-white" />
+  <figcaption>Output from the recovered 29 November 2023 script, rerun in December 2026 using the original plotting code and its default camera. This is a fresh rendering, not an archived 2023 screenshot.</figcaption>
+</figure>
+
+Here is the recovered file in full, exactly as I found it. You can also [download the original spacetime.py](/black-hole/2023/spacetime.py).
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+from mpl_toolkits.mplot3d import Axes3D
+
+def plot_3d_spacetime_curvature():
+    # Create a 3D grid
+    x = np.linspace(-2, 2, 100)
+    y = np.linspace(-2, 2, 100)
+    X, Y = np.meshgrid(x, y)
+    Z = np.zeros(X.shape)
+
+    # Simulate a mass (like a star or planet)
+    mass_position = np.array([0, 0, 0])  # 3D position of the mass
+    for i in range(len(x)):
+        for j in range(len(y)):
+            # This is a simple model where the Z value (height) is inversely proportional to the distance from the mass
+            distance = np.sqrt((X[i, j] - mass_position[0])**2 + (Y[i, j] - mass_position[1])**2)
+            Z[i, j] = -1 / (distance + 0.1)  # The 0.1 avoids division by zero at the location of the mass
+
+    # Create a figure and a 3D axis
+    fig = plt.figure(figsize=(10, 8))
+    ax = fig.add_subplot(111, projection='3d')
+
+    # Plot the surface
+    ax.plot_surface(X, Y, Z, cmap='viridis', edgecolor='none', alpha=0.7)
+
+    # Plot the mass
+    ax.scatter([mass_position[0]], [mass_position[1]], [mass_position[2]], color='yellow', s=100)
+
+    # Set labels and title
+    ax.set_xlabel('X-axis')
+    ax.set_ylabel('Y-axis')
+    ax.set_zlabel('Z-axis (Spacetime Curvature)')
+    ax.set_title('3D Visualization of Spacetime Curvature')
+
+    plt.show()
+
+plot_3d_spacetime_curvature()
+```
+
+This one is doing something that the coloured-point lattice above did not: it actually changes the position of the plotted surface in the third dimension. The model creates a 100-by-100 XY mesh, computes each point's radial distance from the origin, and assigns its height according to:
+
+$$
+z = -\frac{1}{\sqrt{x^2+y^2}+0.1}
+$$
+
+It even handles the divergence at the centre with a small offset in the denominator. The result is a recognisable gravitational-well illustration, and the lower camera angle makes the depth of the well particularly apparent.
+
+<figure>
+  <img src="/images/articles/spacetime-litmus-test/spacetime-2023-side.webp" alt="A lower-angle view of the same static surface, showing its narrow central funnel and the yellow mass marker at height zero." width="1200" height="960" loading="lazy" className="rounded-xl bg-white" />
+  <figcaption>Same data, same script, with only the camera angle changed during the modern rerun. The surface really does bend downward, but the yellow mass marker stays at the origin above the bottom of the well.</figcaption>
+</figure>
+
+What this demonstrates — and what it doesn't — is important:
+
+- **A real change in plotted geometry:** the Z values change with distance; the result is not merely a colormap applied to fixed points.
+- **A static, two-dimensional sheet:** X and Y never move. The height is an extra visual dimension, not a deformation of a three-dimensional volume of space.
+- **An illustrative potential well, not spacetime curvature:** the inverse-distance height resembles a gravitational potential with an ad hoc regularisation. It has no gravitational constant, mass-dependent strength, units, spacetime metric or curvature calculation.
+- **No dynamics:** there is no second object, orbit, animation or changing field. Rotating the camera is not advancing time.
+
+There is something quite satisfying about having rediscovered this example. In 2023 the model could already find a useful visual metaphor for an invisible physical idea and produce executable code for it. The other 2023 example reached for the volumetric lattice but only coloured it. This one bent a surface but went no further. Put the two together and you can see where the limits were — and why the three interactive demonstrations below felt like such a leap.
+
 ## 2026: Fable 5
 
 This year I went back to the *loose* prompt — the two-sentence one at the top, with none of the hand-holding — and pointed Fable 5 at it.
@@ -137,7 +219,7 @@ Start flat. This is a single 2D slice of space drawn as a grid, and crucially, e
   caption="A 2D slice of space as a grid. Every line is genuinely displaced toward mass, not just coloured. Drag the mass and time sliders, or click anywhere to fling the star onto a new orbit — get too close and the black hole swallows it."
 />
 
-Everything the 2023 attempt only implied, this one shows: the geometry moves, mass moves through it, and time runs.
+Both 2023 attempts stopped at a static picture. Here the grid moves, mass moves through it, and time runs.
 
 ### Two: the rubber sheet
 
@@ -175,7 +257,7 @@ What changed is the model's ability to carry a single idea across a chain of unr
 Look at the inversion that represents:
 
 <Callout label="The shift">
-The 2023 model did what I <b>said</b> — mesh, sphere, gravity equation — and missed what I meant. The 2026 model ignored the literal mechanics I might have specified and delivered what I <b>meant</b>. "Does what you said" became "does what you meant." That, more than any benchmark score, is what three years of progress feels like from the driver's seat.
+In the lattice experiment, the 2023 model did what I <b>said</b> — mesh, sphere, gravity equation — and missed what I meant. The 2026 model ignored the literal mechanics I might have specified and delivered what I <b>meant</b>. "Does what you said" became "does what you meant." That, more than any benchmark score, is what three years of progress feels like from the driver's seat.
 </Callout>
 
 None of this is about one model being magic. The climb was gradual — the releases in between got steadily better at turning this prompt into something that actually moved — and I would happily bet that several of today's frontier models clear the same bar. I happened to run it against Fable 5; I did not test, say, Opus, but it may well do just as well. The point was never the brand on the box. It is that the capability now exists at all.
@@ -185,7 +267,7 @@ I should be honest about the limits, because the model was not pretending otherw
 But the *objective* was never a physics engine. The objective was to let a person see what mass does to the geometry of space, and watch it evolve as mass moves through it. On that, it delivers — and if you would rather not think in terms of a rubber sheet at all, you can read the same animation as the aggregate quantum field responding to a couple of excitations and lose nothing.
 
 <Objection question="Isn't this just a fancier party trick than the 2023 one?">
-The 2023 version produced a picture that looked like the answer. This version produces a system that behaves like the answer — the grid moves because something with mass is there, the orbit precesses because of how the force law is shaped, the waves appear because two bodies are spiralling around each other. You can interrogate it by dragging a slider and watching the geometry respond correctly. That is the difference between a screenshot of physics and a little working model of it.
+The 2023 versions produced static pictures that looked like the answer. This version produces a system that behaves like the answer — the grid moves because something with mass is there, the orbit precesses because of how the force law is shaped, the waves appear because two bodies are spiralling around each other. You can interrogate it by dragging a slider and watching the geometry respond correctly. That is the difference between a screenshot of physics and a little working model of it.
 </Objection>
 
 A litmus test is only useful for as long as it still discriminates. For three years, this one cleanly separated models that could produce plausible code from models that could actually solve a problem nobody had handed them the recipe for. It separated "looks right" from "is right." Fable 5 walked straight through it.
