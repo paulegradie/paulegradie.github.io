@@ -29,7 +29,8 @@ const withMDX = nextMDX({
   options: {
     providerImportSource: "@mdx-js/react",
     remarkPlugins: [remarkGfm, remarkMath],
-    rehypePlugins: [rehypePrism, rehypeKatex],
+    // Render math blocks before Prism sees their language-math code nodes.
+    rehypePlugins: [rehypeKatex, rehypePrism],
   },
 })
 
