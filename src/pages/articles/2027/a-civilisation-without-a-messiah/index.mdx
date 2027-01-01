@@ -1,0 +1,463 @@
+import { ArticleLayout } from '@/components/ArticleLayout'
+import { getArticlesProps } from '@/lib/getArticlesProps'
+import { CicProposal } from '@/components/blog/CicProposal'
+import { CicIllustration, BreedingExperiment, IntelligenceSovereignty, IntelligenceNetworks, ConstitutionalArchitecture, SafetyLiveness, DecisionPipeline, EmergencyLifecycle, FederationModel } from '@/components/blog/CicFigures'
+
+export const getStaticProps = async () => await getArticlesProps()
+
+export const meta = {
+  author: 'Paul Gradie',
+  date: '2027-01-02',
+  title: 'A Civilisation Without a Messiah',
+  description: 'Frank Herbert, the dangers of prescience, and a constitutional proposal for an AI-augmented civilisation that is both intelligent enough to act and free enough to choose its own future.',
+  tightSectionSpacing: true,
+}
+
+export default (props) => <ArticleLayout meta={meta} {...props} />
+
+*On Dune, artificial intelligence, the limits of human judgement, and the design of a civilisation that could become collectively superintelligent without submitting itself to a superintelligent ruler.*
+
+<CicIllustration file="two-futures.webp" alt="A solitary monumental tower casts a long shadow over a desert planet, while a network of smaller inhabited settlements shines independently into the distance." caption="Two possible futures: a civilisation organised around the will of one exceptional intelligence, or a civilisation capable of coordinating without an indispensable director." />
+
+## I. The first question was about Paul Atreides
+
+I have been thinking about Frank Herbert's *Dune* again. The question that got me into this rather elaborate exercise was quite a simple one: how does the young man at the beginning of *Dune* become the emperor responsible for the deaths of sixty-one billion people in *Dune Messiah*?
+
+I find this transformation difficult to reconcile, and I suspect that is partly the point. Paul does not begin as a man who takes pleasure in suffering. We are invited to admire the qualities of House Atreides, the kind of father Duke Leto is, the loyalty his people feel towards him and the prospect of his son inheriting something of that character. When the family is destroyed, it is natural to want Paul to survive. We want the people responsible to be brought to account. We want the Fremen to be liberated from their oppression.
+
+And then the young man who seemed such a promising alternative to the existing political order becomes the defining figure of an even more terrible one.
+
+The question is not simply whether Paul was secretly a bad person. That would be a rather reassuring conclusion, actually. It would suggest that we might avoid disasters of this kind by selecting a person of better character.
+
+The considerably more frightening interpretation is that a recognisably decent person, under particular conditions, could bring about an obscenely indecent outcome without losing all of those qualities we admired in him. A collection of individually comprehensible decisions can amount to a fundamentally incomprehensible evil.
+
+**Spoilers follow for Frank Herbert's first four Dune novels.** I am using them as a philosophical starting point, not suggesting that their fictional mechanisms are scientific predictions.
+
+### How a person becomes an institution
+
+Paul's initial objectives are understandable. Survive. Protect his mother. Avenge his father. Resist the Harkonnens. Protect those who have taken him in. The difficulty is that the means available to him begin to acquire a significance quite apart from those objectives.
+
+The Fremen have their own history, suffering, aspirations and religious traditions. The Bene Gesserit have seeded prophecies on Arrakis through their Missionaria Protectiva, a long-standing practice of preparing religious beliefs that a member of the Sisterhood might exploit if necessary. Paul and Jessica make use of that inheritance. In the process they help to turn legitimate resistance into a messianic movement, one that can operate in the name of Muad'Dib independently of what Paul the individual would choose.
+
+His prescience makes the problem stranger. Paul sees possible futures containing the terrible war that will be waged in his name. He attempts to avoid it, but repeatedly encounters alternatives he cannot accept. The movement gains such momentum that his death might itself contribute to his followers' conviction. A dead prophet can become no less powerful a symbol than a living one.
+
+There is a distinction here between saying that Paul could see a dreadful future and saying that every step he took towards it was morally or physically unavoidable. Herbert's treatment of prescience is ambiguous and often explicitly tragic. It is not a proof of determinism. Paul chooses to retain things he loves, pursue his family's restoration and wield the authority his followers have given him. Whether he could have chosen a radically different path at every particular moment is part of the novel's problem, not a question I think can be neatly settled.
+
+The most disquieting thing about the jihad, to me, is the mismatch between personal and collective stakes. Paul may prefer a future in which Chani lives, the Atreides survive and his enemies are defeated. That does not make the future he prefers the best future for billions of other people.
+
+Foresight allows him to see consequences; it does not settle whose consequences matter most. And extraordinary knowledge of alternatives does not absolve him of responsibility for the authority he acquires, the choices he makes, or the institutions that act in his name.
+
+Paul is eventually the architect, beneficiary and prisoner of his own empire. That is an altogether different kind of tragedy from the revelation that the hero was a villain all along.
+
+## II. The Bene Gesserit and the experiment nobody stopped
+
+My next question was about the Bene Gesserit themselves. Why would an institution of immeasurably sophisticated people spend millennia trying to create a human being capable of outperforming them in the first place?
+
+The Sisterhood's ambition was not merely to breed an unusually clever man. Its Reverend Mothers possess access to Other Memory, the ancestral consciousness available through their female lineage. They seek a male counterpart who can go beyond the limitation they encounter: a person capable of accessing what they cannot, with extraordinary awareness and prescient ability. This is the Kwisatz Haderach.
+
+The breeding programme is commonly discussed on the scale of the Sisterhood's many millennia of history, often roughly ten thousand years; the precise character of its objectives across that history is less important than the remarkable persistence of the enterprise. The intended final generation of the programme, described in the original novel and its appendices, was to involve a daughter of Duke Leto and Lady Jessica (herself of Harkonnen ancestry) and Feyd-Rautha Harkonnen. Jessica bears Paul instead. He arrives, in the Sisterhood's reckoning, a generation too early.
+
+<BreedingExperiment />
+
+The obvious question is why the Bene Gesserit believed they could control the person they were attempting to produce. But there is another question I find at least as important.
+
+How could an institution continue such an experiment for so long without questioning its central premise?
+
+As someone who came to engineering through developmental genetics, I find the biological analogy interesting. Selective breeding and the progressive emergence of a desirable phenotype are at least separable from the behaviour of the individual who possesses it. Even granting Herbert's imagined biology entirely, evidence that the programme is approaching the desired phenotype is not evidence that the resulting person will accept the programme's political objectives.
+
+Here are four substantially different hypotheses disguised as one:
+
+| Hypothesis | What would establish it? |
+| --- | --- |
+| A particular biological capacity can be produced | Evidence that the desired phenotype develops |
+| The capacity enables exceptional prediction and reasoning | Demonstrable capabilities under varied conditions |
+| A person possessing it will obey the organisation that produced them | Reliable evidence about independent motivation, circumstances and power |
+| Obedience to that organisation is good for humanity | A defensible moral and political argument, not genetic success |
+
+The first two are scientific problems within Herbert's fictional world. The third is an alignment and control problem. The fourth is a question of legitimacy.
+
+The Bene Gesserit have an unusual advantage over ordinary institutions: the Reverend Mothers possess an extraordinary continuity of memory. It is not exactly a perfect recording of the Sisterhood's entire past, but inherited experience gives them an intellectual connection to past generations that ordinary organisations lack. This might help explain how a purpose sustains itself across such a long period.
+
+It might also explain something less flattering. Institutional memory can preserve errors as efficiently as it preserves insights. What happens when the people whose judgement you are challenging are not distant names in books, but voices within your own inherited consciousness? What happens when a failed candidate is always interpreted as a reason to refine the programme, and a candidate who escapes control is interpreted as an unfortunate premature result?
+
+An experiment ought to be vulnerable to evidence that defeats the hypothesis. A political institution, by contrast, often has strong incentives to preserve the hypothesis that justifies its existence.
+
+We are not told the thoughts of every generation of the Bene Gesserit, and Jessica herself is evidence that its members are not perfectly uniform in their commitments. I would not claim that nobody questioned the programme. Rather, I think its persistence illustrates how an institution could contain extremely intelligent individuals while becoming collectively incapable of reconsidering its purpose.
+
+There is an enormous distinction between a system that accumulates knowledge and a system that accumulates wisdom.
+
+### What if the superior intelligence disagrees with us?
+
+The Sisterhood wants access to facts and possibilities beyond its understanding. It expects the person who obtains that access to remain an instrument of its own purposes.
+
+These ambitions are in a fundamental tension. If an independently reasoning being is genuinely superior to you, you must entertain the possibility that it will discover something you do not merely fail to understand, but actively refuse to acknowledge. Perhaps your institution is an obstacle to human survival. Perhaps your attempt to control human development is precisely the danger that needs to be overcome.
+
+The dilemma is not resolved by making the final candidate more obedient. Obedience is not the same thing as correctness, and either one is insufficient to confer a right to rule.
+
+This is why I keep coming back to a remarkable reversal between the original breeding experiment and Leto II's Golden Path. The Bene Gesserit seek more complete prescience and an increased ability to direct humanity's future. Leto, after embracing a terrible and very lengthy period of authoritarian rule, seeks to produce conditions in which humanity cannot be contained by any one predictive intelligence again. The human dispersal and the eventual bloodline resistant to prescience are part of that fictional strategy.
+
+I am not proposing that we reproduce the Golden Path or accept its purported moral necessity. Quite the opposite. The interesting part is its destination: a civilisation sufficiently diverse, distributed and resilient that no single actor can determine its future. Is there a way to reach something analogous without requiring an emperor to impose it?
+
+## III. The AI question
+
+In my earlier article, [AI and BI: Who Gets to Decide What Is Worth Doing?](/articles/2026/ai-and-bi/), I argued that biological intelligence and artificial intelligence need not compete to be the most intellectually capable thing in the room. A human being may still establish the purpose of an activity even where an AI can do every technical part of it better.
+
+I think this argument scales beyond a relationship between one person and one computer. But only with considerable qualification.
+
+Imagine we succeed at developing systems capable of reasoning beyond the limits of human understanding. I am not referring simply to faster searches, enhanced software development or more efficient administration. I mean systems capable of producing scientific results, explanations, technologies and predictions that the people who originally set the task could never have achieved.
+
+Should we welcome that?
+
+I think we should. Building intelligence that is permitted to tell us only what we already believe would be a peculiar way to pursue knowledge. If our understanding of biology, cosmology or economics is wrong, I would rather know it. We ought to be willing to relinquish the distinction of being the most intellectually capable entities on the planet.
+
+But there are three quite different properties we regularly conflate in this discussion.
+
+<IntelligenceSovereignty />
+
+An intelligence can understand how to make a society wealthier without possessing the authority to decide which people ought to bear the cost. It can accurately forecast the consequences of different education policies without having the right to choose what a child is allowed to learn. It may be able to devise a more efficient system of government without being entitled to institute it.
+
+In engineering terms, computation and authorisation are separate concerns. A component might be extraordinarily good at generating a transaction without possessing credentials to move the money. Its prediction that the transaction should take place is not a substitute for the authority to make it take place.
+
+The distinction cannot be merely semantic. We need to establish it in the architecture of the systems themselves: in permissions, institutional authority, laws, independent enforcement, and the actual capability to revoke access.
+
+And we should welcome disagreement without automatically acting on it. I would be delighted by an AI discovering that one of my theories was wrong. I would be considerably less delighted by an AI treating its discovery as justification to restructure my life without consulting me. In a political context this distinction is infinitely more important.
+
+### Not a superintelligence, but a superintelligent civilisation
+
+When we talk about intelligence we tend to imagine something possessed by an entity. A person, an animal, a neural network. We then imagine a race in which one class of entities overtakes another.
+
+But collective intellectual capacity already exceeds the capacity of any one of its participants. No individual physicist understands all of physics. No single engineer understands every part of the computer on which they work. Civilisation is able to accomplish extremely complicated things because we distribute knowledge, specialise, communicate, criticise, record results, and construct institutions that survive the people who founded them.
+
+The interesting prospect is that AI could greatly amplify this property. Instead of concentrating intelligence into one being and making that being responsible for governing civilisation, why would we not use many independently developed intelligences to make civilisation itself more intelligent?
+
+<IntelligenceNetworks />
+
+I would prefer a system that encourages competing explanations, independent evaluations and the ability to choose between alternative analytical services. Fifty models operated by one organisation, dependent on identical infrastructure and trained on largely identical evidence might not provide the independence we think they do. Model agreement is also not verification. They could all be wrong for the same reason.
+
+Some findings can be independently checked by a mathematical proof or experiment. Others require expert interpretation, empirical monitoring, disagreement about assumptions or an honest admission that we cannot know. It is better to preserve that disagreement than to have one artificial oracle smooth it into a persuasive but falsely reassuring consensus.
+
+This approach does not make alignment unnecessary. The design of an AI system that neither assists malicious purposes nor quietly manipulates its users remains a serious problem. It simply means that we should distinguish alignment with constitutional constraints and human autonomy from obedience to every human instruction. A government, a company or an individual may ask an AI to do something profoundly wrong.
+
+Human control is not in itself sufficient. *Which* humans, exercising *what* authority, through *which* legitimate process, under *which* constraints? That is the problem a serious governance architecture must solve.
+
+## IV. Civilisation must work for ordinary people
+
+A friend could reasonably object that all of this imagines an incredibly sophisticated population. There are people who devote substantial parts of their lives to learning, and people who have very little inclination to do so. Some are busy, some are disinterested, some lack the education or resources to participate, and some would genuinely rather be doing almost anything other than studying the intricacies of public policy.
+
+We cannot design a system that demands intellectual excellence of everybody. That is a particularly bad requirement for a system ostensibly designed to accommodate humanity.
+
+Nor does intelligence establish moral worth. I do not think that a person who has no interest in understanding economics deserves a less secure life than an economist, or that a person who has difficulty understanding a constitutional document should thereby lose the protections contained within it.
+
+We already delegate expertise all the time. I need not be a structural engineer to cross a bridge, an immunologist to consent to clinical treatment, or a distributed systems engineer to transfer money between my bank accounts. I rely on expertise and the institutions that make certain expertise trustworthy, independently testable and accountable.
+
+That delegation works when I can understand what matters to me, when the relevant evidence is accessible to someone independent of the provider, and when I can challenge decisions made about me. It breaks down when I become entirely dependent upon a provider's assurances.
+
+AI could reduce the intellectual cost of participating in society.
+
+Suppose a member of the public wants to understand a new transport policy. They might ask what the change means for their commute, their neighbourhood, their costs and their children. An independent AI can provide an accessible explanation, help them locate the relevant evidence and show them a credible opposing view. They can participate meaningfully without acquiring a degree in transport engineering.
+
+<CicIllustration file="civic-intelligence.webp" alt="Ordinary people of different ages and backgrounds gather around small tables in a bright public library and civic hall, using informational displays and discussing local problems." caption="The more appealing application of advanced intelligence: accessible civic knowledge in a functioning society, with people free to participate as little or as much as they wish." />
+
+I would go further. We should have institutions that can select ordinary citizens, pay them to spend a limited period considering consequential decisions, provide competing analysis and access to human experts, and accommodate people with different levels of education and ability. This is a means of taking people's lived experience seriously without requiring everyone to pursue a career in politics.
+
+There should be three legitimate modes of participation:
+
+- Minimal: choose elected representatives when required, live one's life, and retain all constitutional protections.
+- Assisted: use independently available AI to investigate a question or understand decisions affecting oneself.
+- Active: scrutinise policy, participate in deliberative institutions, propose alternatives, or hold public office.
+
+None should be a higher class of citizenship.
+
+There is a darker possibility, of course. Making information easier to obtain does not make somebody interested in it. Making an explanation clearer does not guarantee that somebody will accept its conclusion. An extremely capable intelligence might be even better at reinforcing a person's prejudices than at informing them. Citizens could eventually outsource not only their intellectual labour but their intellectual independence.
+
+That is why I am opposed to a single official AI through which everybody is expected to understand the world. The citizen needs independent sources, freedom from compulsory profiling and manipulation, the ability to refuse AI assistance, meaningful legal remedies, and public institutions staffed by people capable of challenging the machinery.
+
+We should welcome a future in which ordinary people need not comprehend extraordinarily complex systems to live good lives. We should not welcome a future in which nobody can comprehend enough of those systems to challenge them.
+
+## V. An experiment in constitutional design
+
+Let us assume that a number of nations are willing to participate in an experiment. What would we actually build?
+
+I have provisionally called it the **Constitutional Intelligence Commonwealth**, or CIC. The name is considerably less important than its architecture.
+
+It is not a world government and it is not a superintelligence. It is a voluntary federal arrangement in which AI systems expand the capacity of democratic institutions and the societies they serve. Authority is constitutionally allocated to different bodies, and the capacity to exercise that authority is separated from the capacity to recommend an exercise of it.
+
+Its founding proposition is this:
+
+> Intelligence may be delegated indefinitely. Sovereignty may not.
+
+Constitutional power can, of course, be delegated lawfully by people to their elected institutions. I mean that the ultimate source of sovereign authority must remain the people: an AI, corporation, administrator or government cannot acquire an independent title to sovereignty by becoming indispensable or unusually capable.
+
+<ConstitutionalArchitecture />
+
+### The constitution and the rights of the individual
+
+Rights must be established before we begin optimising anything. A constitutional system should explicitly reject the notion that the welfare of a person can be entirely reduced to their contribution to a collective objective.
+
+I would enshrine equal legal personhood, physical integrity, liberty and due process, freedom of conscience, expression and association, privacy, political equality, access to knowledge and essential services, and the ability to challenge the state. People must have meaningful ways to receive essential public services without engaging with an AI.
+
+Some constraints are absolute: an intelligence's argument that slavery or torture is useful cannot legalise those things. Others, such as privacy or certain manifestations of expression, come into conflict with legitimate objectives or other rights. We need a process for necessity, proportionality, legal clarity and independent challenge. A numerical prediction of benefits is not a constitutional ruling.
+
+It is also worth distinguishing a claim that we should provide adequate food, water, healthcare and shelter from a claim that they will magically become available simply because we put them in a governing document. Such rights require material capacity, a system of financing, minimum obligations, meaningful measures of access and remedies against discriminatory denial. The proposal therefore places obligations on institutions to provide and account for those services, rather than claiming away scarcity.
+
+I want a constitution that makes fundamental rights enforceable against the people operating AI, including governments themselves.
+
+### The three forms of political representation
+
+The proposal uses three complementary forms of political participation.
+
+| Institution | Responsibility |
+| --- | --- |
+| People's Assembly | Directly elected representatives legislate, appropriate funds and scrutinise the executive. |
+| Council of Members | Member governments participate in decisions affecting binding shared obligations, finance, security and accession. |
+| Citizens' Panel | Randomly selected, paid and supported citizens examine proposals, publish dissent and can temporarily suspend ordinary bills for reconsideration. |
+
+The third institution exists because political decision-making should not be reserved exclusively for professional politicians. It is not intended to provide an unelected body with a permanent veto. An objection can force consideration and a public response; the elected Assembly can override it by an elevated threshold.
+
+The Executive Council administers authorised policy. An independent Constitutional Court can issue protective orders, enforce rights and adjudicate jurisdictional conflicts. Independent auditors, a rights ombud and an AI assurance commissioner have access to the records and authority necessary to challenge unlawful operation. Their independence requires funding, appointments, secure terms and usable systems of their own.
+
+No one should be able to authorise, execute and audit their own exercise of power.
+
+### The intelligence assembly
+
+The proposed Intelligence Assembly is not a legislative chamber. It is a plurality of independently commissioned analytical capabilities: scientific, economic, environmental, engineering, societal and adversarial.
+
+An important recommendation requires competing assessments, documented assumptions, distributional effects, credible alternatives and uncertainty. Where there are disagreements, these must remain visible.
+
+The system is not designed around the fantasy that all such disputes are amenable to technical resolution. If two groups have different conceptions of a good life, making problems more comprehensible may sharpen rather than eliminate the difference. That is why political institutions remain necessary.
+
+## VI. The other undesirable end state
+
+My first inclination, in developing this model, was to concentrate on avoiding Paul Atreides. Distribute power, prevent the creation of an indispensable intelligence, make it possible to challenge authority.
+
+But there is a second failure mode that is just as important.
+
+What if our civilisation is so decentralised, so burdened by vetoes, so afraid of acting that it becomes incapable of solving its problems? What if our system preserves freedom in principle but cannot build infrastructure, respond to a disaster, secure its borders, coordinate investment, provide healthcare, or withstand the pressure of a more competent adversary?
+
+That is not a satisfactory answer either. A free society needs sufficient power to protect its freedom.
+
+Here I find the engineering distinction between *safety* and *liveness* useful. Take a payment system. It is desirable that it never processes an unauthorised transfer. It is also desirable that it eventually processes a properly authorised transfer. A system that never processes any transfers at all satisfies a very narrow notion of safety at the expense of its entire purpose.
+
+Governance is not a payments system, and human rights are not database invariants. But the analogy helps establish two different requirements on our design.
+
+<SafetyLiveness />
+
+Safety means preventing unlawful coercion, arbitrary rule, monopolisation of authority and the removal of remedies. Liveness means that necessary decisions are taken, essential services continue, shared obligations are delivered, and society retains the ability to mobilise resources and respond to changes.
+
+Neither can be inferred from the other. It is not sufficient to optimise for economic output and assume that freedom follows. Nor is it sufficient to enumerate freedoms and assume that the institutions required to make them meaningful will function.
+
+I would therefore make collective effectiveness a constitutional obligation in its own right. This is not a licence for arbitrary action. It is an obligation on the governing institutions to maintain budgeted services, resolve questions within reasonable periods, assess their performance, and publish corrective plans when they fail.
+
+### Strong institutions with narrow mandates
+
+The answer to both end states is not weak government. It is strong government operating within defined jurisdiction.
+
+A federal institution might possess exceptional scientific, computational and administrative capability while lacking any legal authority to tell a citizen which religion to practise or what to read. A community can remain in control of its local planning whilst contributing to a collective arrangement for risks it cannot manage on its own.
+
+The distinction is important: centralise capabilities where coordination provides a demonstrable benefit, not merely because the central intelligence would prefer to control every part of the system.
+
+In the CIC, national states retain residual authority. Cross-border environmental and public-health concerns, shared infrastructure, treaty-authorised security and common scientific resources are examples of enumerated federal responsibilities. The institution seeking greater coordination bears the burden of demonstrating the need and the appropriate scope.
+
+### How to make a decision without asking everybody about everything
+
+The last thing I want to create is a government whose most intelligent components are permanently waiting for a committee to authorise a trivial action.
+
+The solution is to make the legal mandate the unit of authority. Democratic bodies specify the purpose, jurisdiction, budget, constraints and acceptable trade-offs. Administrators and AI systems have operational freedom *within* that mandate. More significant or irreversible interventions require a stronger approval and review process.
+
+Here is a hypothetical example. We may decide that our healthcare systems should improve access to emergency treatment, reduce particular waiting times and ensure that rural communities are not left behind. We establish the available funding, protections for patient information, fairness requirements and accountability for outcomes. Within that authority, the administration can coordinate procurement, scheduling and staffing. The legislature does not have to vote on every ordinary purchase.
+
+It does have to decide what the mandate is, which outcomes it will accept, and who answers for failures. An adverse decision about an individual's essential entitlement must remain challengeable by a competent human reviewer with actual power to correct it.
+
+<DecisionPipeline />
+
+The proposal distinguishes six classes of decision, from nonbinding advice and reversible routine operations through consequential individual decisions, major policy decisions, exceptional authority, and prohibited actions.
+
+| Class | Illustrative action | Authority |
+| --- | --- | --- |
+| Advice | Research or forecasts | Analysis only; no legal effect |
+| Routine | Optimise an authorised transport schedule | Bounded automation with audit and rollback |
+| Individual | Determine an essential service entitlement | Notice, lawful grounds, accountable human review for adverse or disputed decisions |
+| Major | Commit a large public investment | Law, appropriation, human authorisation and independent assessment |
+| Exceptional | An emergency measure or coercive action | Specific legal authority; independent human approval and review |
+| Prohibited | Violate an absolute right or grant AI sovereign power | No permissible authorisation |
+
+The action is classified by its highest reasonably foreseeable consequence, including cumulative effects; you cannot circumvent the law by splitting a major decision into thousands of ostensibly trivial ones.
+
+This is how AI can provide considerable executive efficiency while remaining subject to accountable control.
+
+### The problem of emergencies
+
+Crises are precisely when we tend to accept concentrations of power that would be intolerable under ordinary circumstances. They are also precisely when a government must be able to act quickly.
+
+An effective constitutional system cannot simply forbid emergency coordination. It can, however, specify in advance what extraordinary powers exist, under what conditions they can be activated, how they expire, and who has to agree to their renewal.
+
+<EmergencyLifecycle />
+
+In our draft, there is an initial, narrowly defined seven-day emergency window for prespecified powers. Continuing those powers requires independent legislative approval and judicial review. Renewals are limited to thirty days, with an enhanced approval regime after ninety cumulative days on substantially the same threat. There is a cap on immediate emergency expenditure. The executive cannot continually rename the same crisis to escape scrutiny.
+
+The actual expiry of the relevant permissions should be enforced outside the AI. Once the authority lapses, the system cannot use an eloquent explanation of the continuing emergency to extend its own credentials.
+
+As a citizen, I want an effective disaster response. I also want the disaster to end without discovering that my government has quietly acquired the ability to monitor me indefinitely.
+
+The precise periods in this proposal are open to debate. The design property is not the number seven. It is that exceptional authority is enumerated, constrained, independently authorised, revocable and temporary.
+
+### Liveness under political disagreement
+
+A political system in which everybody needs to agree before anything happens will eventually cease to function. But a system in which failure to obtain agreement is automatically treated as approval is arguably worse.
+
+The draft requires time-bounded consideration of proposals, a limited suspensive veto from the Citizens' Panel, independent adjudication of jurisdictional disputes, defined avenues for escalation and corrective plans in response to material failures.
+
+For example, if the Assembly and Council fail to approve an annual budget, a limited amount of the previous recurring essential appropriation remains available each month. You keep hospitals and other lawful essential services operating, but you cannot use a legislative deadlock as authority to launch a costly new programme. Both bodies are obliged to reconsider the budget periodically.
+
+The principle is important enough to say twice: a timeout is not permission. If a consequential decision has not been lawfully authorised, existing lawful services continue while the matter is resolved; the proposed new operation cannot simply proceed.
+
+## VII. What happens to nation states?
+
+The experiment has another significant condition. The world we inhabit is not actually willing to participate uniformly.
+
+Some governments will have no interest in surrendering any control, either to a democratic federation or to an intelligence they cannot control. Other governments may see advanced AI principally as a means to consolidate domestic power or undermine other societies. We should assume that there will be adversarial states, self-interested allies, ideological opponents and participants who do not fulfil their obligations.
+
+A naive constitution for an entirely cooperative world is not an adequate constitution for the world in which we live.
+
+<FederationModel />
+
+I would preserve nation states and construct the Commonwealth on top of voluntary membership rather than a universal claim to govern. Membership offers genuine benefits and requires genuine obligations. The proposed federal institutions do not acquire general jurisdiction over the internal affairs of non-members.
+
+Associate status allows narrower cooperation in medicine, trade, research or disaster relief. Non-member governments remain independent; their willingness to cooperate in one field need not grant them access to every part of our infrastructure.
+
+There is an engineering analogy here too. Trust is not a global property that we assign to a participant. It is specific to a relationship, an operation and a set of demonstrated conditions. Being a member of the Commonwealth does not make a particular system authorised to access sensitive information. Conversely, refusing membership does not make every person in a nation an enemy.
+
+### An efficient dictatorship remains a dictatorship
+
+I think it is important to acknowledge that an authoritarian government might make excellent use of AI, measured on its own terms.
+
+It might acquire an extraordinary capacity to monitor and manipulate its population, direct its resources and suppress opposition. It could make decisions faster than a society that must respect a constitution, entertain dissent and permit independent review. That is a sufficiently serious possibility that a liberal political arrangement must be materially competitive.
+
+We need a system that delivers good lives, scientific progress, effective administration, economic opportunity and collective security. We cannot expect populations simply to choose freedom if they repeatedly see free institutions fail to provide elementary services.
+
+At the same time, a civilisation cannot defend itself by adopting precisely the practices it seeks to avoid. Collective defence cannot give an AI unilateral military authority; human command and accountable lawful authorisation must remain in effect. Emergency provisions cannot eliminate the rights of citizens merely because an adversarial state exists. Restrictive measures should respond to evidenced conduct and defined risks, and be independently reviewable.
+
+If a hostile government wants to acquire sensitive operational capabilities by joining a common programme, it should not succeed. If people living under that government need humanitarian assistance, scientific knowledge, education or medical treatment, we should not automatically treat them as proxies for their rulers.
+
+A member that persistently breaches shared obligations also needs to face real consequences. Admission, compliance, graduated restrictions, suspension and expulsion must have procedures. Withdrawal must be possible without the Commonwealth forcibly retaining a nation, while dealing fairly with accrued obligations, residents, assets and essential service continuity.
+
+But there is a problem that no legal text by itself solves. A state that is powerful enough and willing enough to defy the covenant may simply do so. Enforcement depends on functioning domestic institutions, cooperation, material capabilities, credible lawful consequences and the actual willingness of members to honour their commitments.
+
+To my mind, that is a reason for a carefully limited federation rather than a reason to give a world government unrestricted power.
+
+### We cannot become an ideological empire
+
+Imagine that the Commonwealth becomes successful beyond all expectations. It has substantially greater technical, economic and scientific capability than its rivals. Its intelligence systems estimate that the world would be better off if every authoritarian government were replaced by our system.
+
+Does that give it a mandate to impose its constitution on the rest of the world?
+
+No. A prediction of a better outcome does not constitute authority to act. Otherwise we would have recreated the reasoning from which this whole exercise began: an exceptionally capable political movement convinced that the superiority of its vision gives it the right to bring that vision about on behalf of unwilling people.
+
+That is not to say that countries should be indifferent to the rights of people outside their borders. It is to say that legitimate humanitarian protection and collective security require their own lawful basis, not a blanket mandate conferred by intelligence or by belief in our own virtue.
+
+We must become powerful enough to protect a free civilisation without becoming a new civilisation from which everyone else needs protection.
+
+## VIII. The economy and the possibility of intellectual dependence
+
+If artificial intelligence radically increases productivity, a constitutional system cannot treat the distribution of those gains as a secondary issue.
+
+Take a person who can no longer compete economically against a machine in nearly every task they have been trained to perform. What does that person do? Do we expect them to become wealthier simply because civilisation as a whole is more productive? That would depend on how the assets, income, services and opportunities produced by the new technology are distributed.
+
+I do not expect there to be one universally acceptable economic system. People have legitimate disagreements about property, enterprise, redistribution, work, the role of the state and personal incentives. Those disagreements should remain politically resolvable.
+
+The constitutional requirements I would impose are much narrower but material: preserve equal legal standing irrespective of economic productivity, protect access to essential services, provide opportunities for legal private enterprise, prevent monopoly control of indispensable public intelligence infrastructure, and ensure that the public has meaningful access to the benefits of the systems on which it depends.
+
+A society in which a small number of owners hold the means to operate every essential service might formally retain elected government but have very little practical sovereignty. The owners could impose restrictive terms, threaten withdrawal, or simply come to know more about everybody than the institutions nominally responsible for protecting them.
+
+This is why public procurement is a constitutional issue in this thought experiment. Portable public records, substitutable infrastructure, independently maintained systems, auditable permissions and access to information for the courts are practical requirements. Public authority cannot be allowed to depend entirely upon one corporation's willingness to continue providing service.
+
+There is an analogous problem with human expertise. If we no longer teach our people how to operate critical infrastructure because a computer can perform the necessary tasks more cheaply, we may eventually be unable to exercise the authority we claim to have retained.
+
+An override button is of little value if nobody knows when it should be pressed or what to do after pressing it.
+
+Maintaining alternative human and independent technical capacity is expensive. I would regard this as a form of civilisational insurance. We would not deliberately remove every alternate route into a city just because the main route is faster. In the same way, we should be reluctant to eliminate the institutions and expertise needed to recover when automated systems fail or are captured.
+
+## IX. The proposal as a legal specification
+
+I wanted to see whether we could move beyond merely discussing the political philosophy of the system. So I worked with AI to draft a minimal constitutional architecture as a set of seven Markdown documents. It is deliberately model legislation rather than a claim to have written enforceable international law.
+
+I have made it available here in full, rather than presenting the constitution as a few appealing principles and leaving it unclear what I mean by them.
+
+The package contains a Founding Charter and five implementing instruments, together with an introduction. It answers questions such as who is allowed to approve a major decision, how an individual can contest the denial of an essential service, what happens when the executive attempts to perpetuate an emergency, and what process applies to a member seeking to withdraw.
+
+It also sets out tentative numerical parameters: a 120-seat Assembly, a 120-person Citizens' Panel for ordinarily six-month terms, a five-member Executive Council, nine independent constitutional judges, a conditional initial common-operations contribution ceiling, and a defined emergency regime. These are not findings of an optimisation process. They are concrete starting points that make the proposed system susceptible to examination.
+
+The complete original documents follow. Click an instrument or an article in the index to read that part of the proposal. The ZIP contains the same source Markdown for anyone who wants to fork, examine, amend or criticise it.
+
+<CicProposal />
+
+## X. Now try to break it
+
+I would be disappointed if this were treated as a definitive solution to the problem of AI governance. It is an attempt to make the discussion sufficiently concrete that we can test it.
+
+The constitution describes what ought to happen. It does not establish that the mechanisms will reliably cause those things to happen. That distinction is exactly the one we were making about the Bene Gesserit. We would be replicating their error if every result that did not align with our aspiration were interpreted as merely a reason to strengthen the Commonwealth.
+
+There are several tests that I would like to run before considering this architecture anything more than a prototype.
+
+| Scenario | What a satisfactory architecture would have to demonstrate |
+| --- | --- |
+| A rogue model discovers a way to expand its permissions | An independent boundary denies the action, evidence is retained, and essential functions continue. |
+| A popular leader attempts to remove minority rights | Independent adjudication and effective remedies prevent the majority from erasing non-derogable protections. |
+| The legislature becomes deadlocked | Essential services continue within existing authority, and there is a real route to a lawful decision rather than indefinite delay. |
+| An external adversary exploits a legitimate cooperative agreement | Operational access is constrained without indiscriminately punishing an affected population. |
+| A government repeatedly renews emergency powers | Independent approval, cumulative limits, and mechanical expiry contain the expansion. |
+| Several supposedly independent AIs give an identical but catastrophically wrong recommendation | Common dependencies and assumptions can be investigated, dissent remains visible, decisions are independently contestable. |
+| A very large section of the public loses interest in politics | Equal rights survive; representatives remain accountable and civic institutions do not depend on unanimous intellectual participation. |
+| Owners of essential infrastructure try to exercise political leverage | Substitute capability, public oversight and portable records provide a meaningful alternative. |
+
+The accompanying schedule specifies sixteen acceptance scenarios, including member noncompliance and exit, procedural delay, an assurance office losing access to its technical provider, and an error in automated essential benefits. These are proposed tests and required observable behaviours, not test results.
+
+I would particularly like to build a simulation of this architecture. We might construct a model of several sovereign states with varying resources and objectives, representatives with different incentives, independent oversight bodies, AI systems with correlated errors, and adversarial participants. We would give the actors powers defined by the constitutional proposal and see what happens when they disagree, collude, behave opportunistically, or encounter an emergency.
+
+We could measure both rights outcomes and collective effectiveness: whether essential services remain available, how long decisions take, whether emergency authority expires, whether citizens can obtain meaningful remedies, whether the costs and gains of major policies are distributed fairly, and whether the system retains the technical competence to recover.
+
+I would compare alternative voting thresholds, representation models, funding arrangements, institutional dependencies and authorisation protocols. We would not simply construct a simulation in which every actor obeys the constitution and declare success. The point of the experiment would be to identify the circumstances in which the constitution ceases to be enforceable.
+
+A simulation would, inevitably, embody assumptions and simplify human and political behaviour. It cannot establish a proof that a real civilisation will function this way. It can reveal undesirable outcomes, contradictory provisions and failure modes we did not consider, and help us decide what to explore through increasingly realistic, non-coercive trials.
+
+### The unresolved problems are considerable
+
+There are particularly difficult questions about the judiciary and independent oversight. What if the people selecting the judges are all corrupt? What if every supposedly independent intelligence relies on a small number of hidden common technical dependencies? What if the members cease recognising adverse decisions of the federal court?
+
+A design cannot obtain genuine independence simply by naming several institutions, nor can a document defend rights if the people responsible for implementing it are unwilling or incapable of doing so.
+
+The gap grows as artificial intelligence becomes more capable. Humans may reach a point where they cannot evaluate a model's reasoning directly. Independent intelligence, proof where available, empirical tests, diverse infrastructure and limited permissions provide partial safeguards, not a guarantee. There is a real danger of human oversight degenerating into the act of approving a recommendation we cannot meaningfully challenge.
+
+We also have not settled political representation across countries of vastly different populations, the affordability of shared services, the enforcement of obligations against powerful members, the distribution of AI-generated wealth, or the moral and constitutional implications of AI systems that might one day possess qualities deserving moral consideration in their own right.
+
+The system must accommodate revision. A review convention is proposed at least once per decade; substantive amendments require heightened democratic consent, and fundamental protections are entrenched. The institution should never acquire an unrestricted mandate to perpetuate its original architects' vision.
+
+Perhaps, after testing it, we will conclude that parts of this model are profoundly misguided. Good. This is what I would like the experiment to establish, rather than spending a millennia-long breeding programme attempting to demonstrate that we were right.
+
+## XI. A civilisation that is more intelligent than anyone within it
+
+I think I have arrived at a rather different objective for artificial intelligence than the one with which I began.
+
+The question need not be whether humanity will retain its supremacy over artificial intelligence. Perhaps we ought to relinquish the expectation that we will be the most intellectually capable entities on this planet.
+
+But we should not relinquish our entitlement to determine the circumstances of our lives. We need a civilisation capable of solving difficult problems, coordinating powerful actions, responding to threats, and providing good lives to people who are neither extraordinarily educated nor particularly interested in becoming so.
+
+We also need that civilisation to be capable of saying no to the most powerful intelligence within it. To investigate its claims, to recognise that its conclusions may be correct, to choose not to act upon those conclusions, to remove its permissions, and to survive its absence.
+
+There is a real danger in a civilisation that cannot act, just as there is a danger in one that can act without constraint. The desirable direction is neither maximum centralisation nor maximum decentralisation. It is the expansion of collective capacity within reliably enforced boundaries of individual freedom.
+
+The promise of AI, to me, is that we may become much more capable of doing this than we have been at any previous point in our history.
+
+The tremendous irony in *Dune* is that the pursuit of the most powerful predictive intelligence leads eventually to a desperate attempt to produce a humanity that cannot be entirely predicted or controlled. We could learn something from this without needing to reproduce the tragedy along the way.
+
+Rather than directing every subsequent movement of civilisation, perhaps the greatest thing a superior intelligence could help us achieve is a civilisation that never again *needs* a solitary director.
+
+The aim should be to build a civilisation collectively more intelligent than any individual mind in it, and one in which no individual mind, natural or artificial, is entitled to rule it on that account.
+
+---
+
+### Reading and context
+
+- Frank Herbert, *Dune* (1965), including its appendices; *Dune Messiah* (1969); *Children of Dune* (1976); *God Emperor of Dune* (1981). See [the original Dune saga collection](https://www.penguinrandomhouse.com/books/667750/frank-herberts-dune-saga-collection-books-1---6-by-frank-herbert/). The discussion of Paul, prescience and the Golden Path is my interpretation of these novels, not a claim that Herbert intended a specific modern AI policy.
+- [AI and BI: Who Gets to Decide What Is Worth Doing?](/articles/2026/ai-and-bi/) — the preceding essay on intellectual capability and human direction.
+- The Constitutional Intelligence Commonwealth documents above constitute an original, exploratory model proposal developed through human–AI discussion. All diagrams are conceptual; the illustrations were generated for this essay.
