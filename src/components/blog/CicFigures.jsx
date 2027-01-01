@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import styles from './CicFigures.module.css'
 
 function Figure({ title, children, caption }) {
@@ -6,7 +7,7 @@ function Figure({ title, children, caption }) {
 
 export function CicIllustration({ file, alt, caption }) {
   return <figure className={`not-prose ${styles.illustration}`}>
-    <img src={`/articles/2027/a-civilisation-without-a-messiah/${file}`} alt={alt} width={1672} height={941} loading="lazy" />
+    <Image src={`/articles/2027/a-civilisation-without-a-messiah/${file}`} alt={alt} width={1672} height={941} loading="lazy" sizes="(min-width: 1024px) 56rem, 90vw" />
     <figcaption>{caption} · Original AI-generated editorial illustration.</figcaption>
   </figure>
 }
@@ -68,7 +69,7 @@ export function ConstitutionalArchitecture() {
       <div className={styles.connector} aria-hidden="true">↓</div>
       <div className={styles.threeColumns}>
         <div className={`${styles.branch} ${styles.cool}`}><small>Intelligence</small><strong>Competing assessments</strong><span>Evidence, alternatives, critique</span></div>
-        <div className={`${styles.branch} ${styles.warm}`}><small>Authority</small><strong>Assembly + Council</strong><span>Citizens' Panel scrutiny, law, budget</span></div>
+        <div className={`${styles.branch} ${styles.warm}`}><small>Authority</small><strong>Assembly + Council</strong><span>Citizens’ Panel scrutiny, law, budget</span></div>
         <div className={`${styles.branch} ${styles.neutral}`}><small>Independent oversight</small><strong>Court + auditors</strong><span>Rights, legality, remedies</span></div>
       </div>
       <div className={styles.connector} aria-hidden="true">↓</div>
